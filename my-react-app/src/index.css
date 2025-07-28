@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom animations for the Mars presentation */
+@keyframes mars-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.8); }
+}
+
+@keyframes stellar-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes rocket-exhaust {
+  0%, 100% { opacity: 0.8; transform: scaleY(1) scaleX(0.8); }
+  50% { opacity: 0.4; transform: scaleY(1.3) scaleX(1.2); }
+}
+
+@keyframes mars-surface {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* Enhanced backdrop effects */
+.mars-atmosphere {
+  background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.2) 0%, rgba(196, 54, 54, 0.1) 50%, transparent 100%);
+  animation: mars-surface 8s ease-in-out infinite;
+}
+
+.stellar-field {
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 160px 30px, #ffffff, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: stellar-twinkle 4s ease-in-out infinite;
+}
+
+/* Custom scrollbar for any overflow content */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #f59e0b, #dc2626);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #fbbf24, #ef4444);
+}
+
+/* Additional space-themed utilities */
+.text-shadow-glow {
+  text-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+}
+
+.planet-glow {
+  filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.6));
+}
+
+.spaceship-trail {
+  background: linear-gradient(to bottom, 
+    rgba(251, 191, 36, 0.8) 0%,
+    rgba(249, 115, 22, 0.6) 50%,
+    transparent 100%);
+}
