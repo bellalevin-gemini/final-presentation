@@ -58,13 +58,32 @@ const planets: Planet[] = [
     }
   },
   {
+    id: "impact",
+    name: "Social Satellite",
+    position: { x: 43, y: 43 },
+    icon: Globe,
+    color: "from-red-600 to-orange-500",
+    size: "medium",
+    ringStyle: "wide",
+    content: {
+      title: "📱 Going Viral in the Twitterverse",
+      subtitle: "When Your Posts Reach Orbit",
+      details: [
+        "🐦 Got my very own Twitter account - welcome to the social media space program!",
+        "🚀 First two posts absolutely took off - ~80k views each!",
+        "🌟 Got reposted by so many amazing people in the crypto community",
+        "💫 Discovered that sharing your journey can inspire others to reach for the stars too"
+      ]
+    }
+  },
+  {
     id: "bugfixes",
     name: "Debug Station Beta",
     position: { x: 65, y: 18 },
     icon: Brain,
     color: "from-orange-600 to-orange-400",
     size: "small",
-    ringStyle: "thick",
+    ringStyle: "double",
     content: {
       title: "🐛 Bug Hunting in the Code Asteroid Belt",
       subtitle: "Where Old Code Goes to Get Fixed",
@@ -92,25 +111,6 @@ const planets: Planet[] = [
         "💳 Discovered the incredible complexity behind credit cards (shoutout to Andrew's 'Anatomy of the Swipe'!)",
         "🏛️ Learned how compliance and KYC keep the crypto universe safe and legal",
         "🌐 Realized Gemini is like a universe within a universe - compliance, legal, mobile, web, CC, onchain... mind blown!"
-      ]
-    }
-  },
-  {
-    id: "impact",
-    name: "Social Satellite",
-    position: { x: 43, y: 43 },
-    icon: Globe,
-    color: "from-red-600 to-orange-500",
-    size: "medium",
-    ringStyle: "wide",
-    content: {
-      title: "📱 Going Viral in the Twitterverse",
-      subtitle: "When Your Posts Reach Orbit",
-      details: [
-        "🐦 Got my very own Twitter account - welcome to the social media space program!",
-        "🚀 First two posts absolutely took off - ~80k views each!",
-        "🌟 Got reposted by so many amazing people in the crypto community",
-        "💫 Discovered that sharing your journey can inspire others to reach for the stars too"
       ]
     }
   }
@@ -411,32 +411,6 @@ export default function GalaxyPresentation() {
 
         {/* Animated cosmic elements */}
         <div className="absolute inset-0">
-          {/* Floating asteroids */}
-          {[...Array(8)].map((_, i) => (
-            <motion.div
-              key={`asteroid-${i}`}
-              className="absolute rounded-full bg-gradient-to-br from-orange-600 to-red-800 opacity-20"
-              style={{
-                width: `${20 + Math.random() * 30}px`,
-                height: `${20 + Math.random() * 30}px`,
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                x: [0, Math.random() * 200 - 100],
-                y: [0, Math.random() * 200 - 100],
-                rotate: [0, 360],
-                scale: [1, 1.2, 1],
-              }}
-              transition={{
-                duration: 20 + Math.random() * 15,
-                repeat: Infinity,
-                ease: "linear",
-                delay: Math.random() * 5
-              }}
-            />
-          ))}
-          
           {/* Shooting stars */}
           {[...Array(3)].map((_, i) => (
             <motion.div
@@ -472,8 +446,11 @@ export default function GalaxyPresentation() {
         {rocketLaunched && (
           <motion.div
             className="absolute z-40 pointer-events-none"
-            initial={{ x: "-50vw", y: "25vh" }}
-            animate={{ x: "115vw", y: "5vh" }}
+            initial={{ x: "-50vw", y: "8vh" }}
+            animate={{ 
+              x: "115vw",
+              y: ["8vh", "10vh", "-10vh"]
+            }}
             transition={{ 
               duration: 4,
               delay: 0.2,
@@ -572,19 +549,61 @@ export default function GalaxyPresentation() {
             transition={{ duration: 1, delay: 0.8 }}
           >
             {/* First line - Welcome aboard Bella's */}
-            <div className="text-5xl font-bold bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-300 bg-clip-text text-transparent leading-relaxed">
-              Welcome aboard Bella's
-            </div>
+            <motion.div 
+              className="text-5xl font-bold bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-300 bg-clip-text text-transparent leading-relaxed"
+              animate={{
+                textShadow: [
+                  "0 0 10px rgba(251, 191, 36, 0.3)",
+                  "0 0 15px rgba(251, 191, 36, 0.4)",
+                  "0 0 10px rgba(251, 191, 36, 0.3)"
+                ]
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              Welcome aboard
+            </motion.div>
             
             {/* Second line - InternSHIP (emphasized) */}
-            <div className="text-8xl font-black text-orange-400 leading-none tracking-wide drop-shadow-lg">
-              InternSHIP
-            </div>
+            <motion.div 
+              className="text-8xl font-black bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 bg-clip-text text-transparent leading-none tracking-wide"
+              animate={{
+                textShadow: [
+                  "0 0 15px rgba(251, 146, 60, 0.4)",
+                  "0 0 20px rgba(251, 146, 60, 0.5)",
+                  "0 0 15px rgba(251, 146, 60, 0.4)"
+                ]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              Bella's InternSHIP
+            </motion.div>
             
             {/* Third line - Final Presentation */}
-            <div className="text-4xl font-light text-amber-100 leading-relaxed tracking-widest mt-6">
+            <motion.div 
+              className="text-4xl font-light bg-gradient-to-r from-amber-100 via-yellow-200 to-orange-200 bg-clip-text text-transparent leading-relaxed tracking-widest mt-6"
+              animate={{
+                textShadow: [
+                  "0 0 8px rgba(245, 158, 11, 0.2)",
+                  "0 0 12px rgba(245, 158, 11, 0.3)",
+                  "0 0 8px rgba(245, 158, 11, 0.2)"
+                ]
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
               Final Presentation
-            </div>
+            </motion.div>
           </motion.div>
           
           <motion.button
@@ -708,7 +727,7 @@ export default function GalaxyPresentation() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          <h1 className="text-7xl font-extrabold mb-4 bg-gradient-to-r from-yellow-300 via-orange-400 to-red-500 bg-clip-text text-transparent">
+          <h1 className="text-7xl font-extrabold mb-4 bg-gradient-to-r from-yellow-300 via-orange-400 to-yellow-500 bg-clip-text text-transparent">
             Galaxy Map
           </h1>
           <div className="flex items-center gap-2">
@@ -740,9 +759,9 @@ export default function GalaxyPresentation() {
               disabled={isTransitioning}
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3 + index * 0.15, type: "spring", bounce: 0.3 }}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
+              transition={{ delay: 0.1 + index * 0.05, type: "spring", bounce: 0.3 }}
+              whileHover={{ scale: 1.08, transition: { duration: 0.15 } }}
+              whileTap={{ scale: 0.95, transition: { duration: 0.1 } }}
             >
               {/* Planet with enhanced ring */}
               <div className="relative">
@@ -804,7 +823,7 @@ export default function GalaxyPresentation() {
                                  : planet.color.includes('yellow') ? '2px solid rgba(251, 191, 36, 0.7)'
                                  : '2px solid rgba(236, 72, 153, 0.7)',
                         }}
-                        animate={{ rotateZ: -360 }}
+                        animate={{ rotateZ: 360 }}
                         transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                       />
                     </>
@@ -1101,7 +1120,7 @@ export default function GalaxyPresentation() {
                              : planet.color.includes('yellow') ? '2px solid rgba(251, 191, 36, 0.7)'
                              : '2px solid rgba(236, 72, 153, 0.7)',
                     }}
-                    animate={{ rotateZ: -360 }}
+                    animate={{ rotateZ: 360 }}
                     transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
                   />
                 </>
@@ -1259,7 +1278,7 @@ export default function GalaxyPresentation() {
           className="absolute z-50 pointer-events-none"
           style={{ 
             left: '85%',
-            top: '8%',
+            top: '10%',
             transform: 'translate(-50%, -50%)',
             opacity: 1
           }}
