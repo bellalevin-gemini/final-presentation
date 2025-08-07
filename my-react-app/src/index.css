@@ -2,9 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom cursor using orange card image with glow effect */
+/* Custom cursor using sharp orange card image */
 *, html, body {
-  cursor: url('/orange-card-cursor.png') 32 20, auto;
+  cursor: url('/orange-card-cursor.png') 36 22, auto;
 }
 
 /* Interactive elements with orange pointer - no card image */

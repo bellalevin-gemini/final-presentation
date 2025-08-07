@@ -472,7 +472,7 @@ export default function GalaxyPresentation() {
         {rocketLaunched && (
           <motion.div
             className="absolute z-40 pointer-events-none"
-            initial={{ x: "-35vw", y: "25vh" }}
+            initial={{ x: "-50vw", y: "25vh" }}
             animate={{ x: "115vw", y: "5vh" }}
             transition={{ 
               duration: 4,
