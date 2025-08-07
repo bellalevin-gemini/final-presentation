@@ -60,7 +60,7 @@ const planets: Planet[] = [
   {
     id: "bugfixes",
     name: "Debug Station Beta",
-    position: { x: 68, y: 18 },
+    position: { x: 65, y: 18 },
     icon: Brain,
     color: "from-orange-600 to-orange-400",
     size: "small",
@@ -98,7 +98,7 @@ const planets: Planet[] = [
   {
     id: "impact",
     name: "Social Satellite",
-    position: { x: 46, y: 43 },
+    position: { x: 43, y: 43 },
     icon: Globe,
     color: "from-red-600 to-orange-500",
     size: "medium",
@@ -223,10 +223,9 @@ export default function GalaxyPresentation() {
   // Current slide index: 0=cover, 1=galaxy-map, 2+=planet slides
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
-  const [rocketDirection, setRocketDirection] = useState<'right' | 'left'>('right');
-  const [rocketPosition, setRocketPosition] = useState({ x: 85, y: 8 }); // Top-left of planet on right side
-  const [rocketVisible, setRocketVisible] = useState(true);
-  const [rocketTransitionState, setRocketTransitionState] = useState<'idle' | 'exiting' | 'entering'>('idle');
+  const [rocketLaunched, setRocketLaunched] = useState(false);
+  const [coverFadingOut, setCoverFadingOut] = useState(false);
+  // REMOVED: All rocket state variables for movement
   
   // Generate twinkling stars
   const stars = Array.from({ length: 150 }, (_, i) => ({
@@ -247,10 +246,20 @@ export default function GalaxyPresentation() {
 
   const totalSlides = 2 + planets.length; // cover + galaxy-map + planets
 
+  // Rocket launch handler
+  const handleRocketLaunch = () => {
+    if (!isTransitioning && !rocketLaunched) {
+      setIsTransitioning(true);
+      setRocketLaunched(true);
+    }
+  };
+
   // Navigation functions
   const goToNextSlide = () => {
     if (isTransitioning || currentSlideIndex >= totalSlides - 1) return;
     
+    // DISABLED: Rocket movement logic - commenting out for now
+    /*
     setIsTransitioning(true);
     setRocketDirection('right');
     setRocketTransitionState('exiting');
@@ -283,11 +292,21 @@ export default function GalaxyPresentation() {
         }, 200);
       }, 400);
     }, 1400);
+    */
+    
+    // Simplified slide change without rocket animation
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setCurrentSlideIndex(prev => prev + 1);
+      setIsTransitioning(false);
+    }, 100);
   };
 
   const goToPrevSlide = () => {
     if (isTransitioning || currentSlideIndex <= 0) return;
     
+    // DISABLED: Rocket movement logic - commenting out for now
+    /*
     setIsTransitioning(true);
     setRocketDirection('left');
     setRocketTransitionState('exiting');
@@ -317,6 +336,14 @@ export default function GalaxyPresentation() {
         }, 200);
       }, 400);
     }, 1400);
+    */
+    
+    // Simplified slide change without rocket animation
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setCurrentSlideIndex(prev => prev - 1);
+      setIsTransitioning(false);
+    }, 100);
   };
 
   // Keyboard navigation
@@ -338,7 +365,16 @@ export default function GalaxyPresentation() {
   // Cover Page (Slide 0)
   if (currentSlide.type === 'cover') {
     return (
-      <div className="relative w-full h-screen bg-black overflow-hidden flex items-center justify-center">
+      <motion.div 
+        className="relative w-full h-screen bg-black overflow-hidden flex items-center justify-center"
+        animate={{ 
+          opacity: coverFadingOut ? 0 : 1 
+        }}
+        transition={{ 
+          duration: 1, 
+          ease: "easeInOut" 
+        }}
+      >
         {/* Deep space background */}
         <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-950 to-black" />
         <div className="absolute inset-0 bg-gradient-to-t from-gray-900/30 via-transparent to-transparent" />
@@ -432,64 +468,136 @@ export default function GalaxyPresentation() {
           <div className="absolute bottom-1/4 right-1/6 w-80 h-80 bg-gradient-radial from-blue-600/15 via-purple-700/10 to-transparent rounded-full blur-3xl" />
         </div>
 
+        {/* Flying gold rocket - only launches on button click */}
+        {rocketLaunched && (
+          <motion.div
+            className="absolute z-40 pointer-events-none"
+            initial={{ x: "-35vw", y: "25vh" }}
+            animate={{ x: "115vw", y: "5vh" }}
+            transition={{ 
+              duration: 4,
+              delay: 0.2,
+              ease: "easeInOut"
+            }}
+            onAnimationComplete={() => {
+              // Start smooth fade out of cover page
+              setCoverFadingOut(true);
+              
+              // Transition to galaxy map after fade completes
+              setTimeout(() => {
+                setCurrentSlideIndex(1);
+                setIsTransitioning(false);
+                setCoverFadingOut(false);
+                setRocketLaunched(false); // Reset for next time
+              }, 1000);
+            }}
+          >
+          <motion.div
+            className="relative transform rotate-[25deg]"
+            animate={{
+              rotate: [25, 28, 22, 25],
+              scale: [1, 1.1, 1]
+            }}
+            transition={{
+              duration: 0.8,
+              repeat: 4,
+              ease: "easeInOut"
+            }}
+          >
+            <Rocket 
+              className="w-16 h-16 drop-shadow-2xl" 
+              fill="url(#goldGradient)"
+              style={{
+                filter: 'drop-shadow(0 0 20px rgba(255,215,0,0.8)) drop-shadow(0 0 40px rgba(255,165,0,0.6))'
+              }}
+            />
+            
+            {/* Gold rocket trail */}
+            <div className="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-full -rotate-45">
+              {[...Array(10)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-4 h-1.5 rounded-full"
+                  style={{
+                    left: `${-i * 10}px`,
+                    top: `${i * 2}px`,
+                    background: `linear-gradient(135deg, 
+                      rgba(255, 215, 0, ${0.9 - i * 0.08}) 0%, 
+                      rgba(255, 165, 0, ${0.7 - i * 0.06}) 40%, 
+                      rgba(255, 140, 0, ${0.5 - i * 0.04}) 70%,
+                      transparent 100%)`
+                  }}
+                  animate={{
+                    scaleX: [1, 1.8, 1],
+                    scaleY: [1, 1.3, 1],
+                    opacity: [0.9, 0.3, 0.9]
+                  }}
+                  transition={{
+                    duration: 0.12,
+                    repeat: Infinity,
+                    delay: i * 0.015,
+                    ease: "easeInOut"
+                  }}
+                />
+              ))}
+            </div>
+            
+            {/* Enhanced SVG gradient for gold rocket */}
+            <svg className="absolute w-0 h-0">
+              <defs>
+                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style={{stopColor: '#ffd700', stopOpacity: 1}} />
+                  <stop offset="25%" style={{stopColor: '#ffed4e', stopOpacity: 1}} />
+                  <stop offset="50%" style={{stopColor: '#fbbf24', stopOpacity: 1}} />
+                  <stop offset="75%" style={{stopColor: '#d97706', stopOpacity: 1}} />
+                  <stop offset="100%" style={{stopColor: '#92400e', stopOpacity: 1}} />
+                </linearGradient>
+              </defs>
+            </svg>
+          </motion.div>
+        </motion.div>
+        )}
+
         {/* Cover content */}
         <motion.div
-          className="text-center z-50 max-w-4xl px-8"
+          className="text-center z-50 max-w-5xl px-8 mt-8"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          <motion.h1
-            className="text-7xl font-extrabold mb-8 bg-gradient-to-r from-yellow-300 via-orange-400 to-red-500 bg-clip-text text-transparent"
+          <motion.div
+            className="text-center space-y-4 mb-16"
             initial={{ scale: 0.8 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1, delay: 0.8 }}
           >
-            Welcome Aboard the
-          </motion.h1>
-          
-          <motion.h2
-            className="text-6xl font-bold mb-6 text-yellow-300"
-            initial={{ opacity: 0, x: -100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 1.2 }}
-          >
-            InternSHIP Finale
-          </motion.h2>
-          
-          <motion.p
-            className="text-3xl text-orange-200 mb-12 font-medium text-center"
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 1.6 }}
-          >
-            Bella's Final Presentation Journey
-          </motion.p>
-          
-          <motion.div
-            className="text-xl text-gray-300 mb-16 max-w-2xl mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 2 }}
-          >
-            🚀 Come with me on an epic space journey through my Gemini internship experience
-            <br />
-            ⭐ Discover the projects, learnings, and impact I've made
-            <br />
-            🌌 Navigate through the galaxy of my achievements
+            {/* First line - Welcome aboard Bella's */}
+            <div className="text-5xl font-bold bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-300 bg-clip-text text-transparent leading-relaxed">
+              Welcome aboard Bella's
+            </div>
+            
+            {/* Second line - InternSHIP (emphasized) */}
+            <div className="text-8xl font-black text-orange-400 leading-none tracking-wide drop-shadow-lg">
+              InternSHIP
+            </div>
+            
+            {/* Third line - Final Presentation */}
+            <div className="text-4xl font-light text-amber-100 leading-relaxed tracking-widest mt-6">
+              Final Presentation
+            </div>
           </motion.div>
           
           <motion.button
-            className="group relative px-12 py-6 bg-gradient-to-r from-orange-500 to-red-600 text-white text-2xl font-bold rounded-full border-2 border-yellow-400 shadow-lg shadow-orange-500/50 overflow-hidden"
+            className="group relative px-16 py-6 bg-gradient-to-r from-orange-500 to-red-600 text-white text-2xl font-bold rounded-full border-2 border-yellow-400 shadow-lg shadow-orange-500/50 overflow-hidden mt-8"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 2.4 }}
+            transition={{ duration: 0.8, delay: 1.4 }}
             whileHover={{ 
               scale: 1.05,
               boxShadow: "0 0 40px rgba(251, 191, 36, 0.9), 0 0 80px rgba(255, 165, 0, 0.6)"
             }}
             whileTap={{ scale: 0.95 }}
-            onClick={goToNextSlide}
+            onClick={handleRocketLaunch}
           >
             {/* Animated background elements */}
             <motion.div
@@ -536,30 +644,26 @@ export default function GalaxyPresentation() {
               ))}
             </div>
             
-            <span className="relative z-10 flex items-center gap-3">
-              <Rocket className="w-6 h-6" />
+            <span className="relative z-10 flex items-center gap-4">
+              <Rocket className="w-7 h-7" />
               Launch Mission
-              <Rocket className="w-6 h-6 transform rotate-45" />
             </span>
           </motion.button>
           
-          <motion.p
-            className="text-orange-300/60 text-lg mt-8 text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 3 }}
-          >
-            Click to begin your interstellar journey
-          </motion.p>
         </motion.div>
-      </div>
+      </motion.div>
     );
   }
 
   // Galaxy Map View (Slide 1)
   if (currentSlide.type === 'galaxy-map') {
     return (
-      <div className="relative w-full h-screen bg-black overflow-hidden">
+      <motion.div 
+        className="relative w-full h-screen bg-black overflow-hidden"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+      >
         {/* Enhanced space background */}
         <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-950 to-black" />
         <div className="absolute inset-0 bg-gradient-to-t from-gray-900/30 via-transparent to-transparent" />
@@ -599,18 +703,20 @@ export default function GalaxyPresentation() {
 
         {/* Galaxy map title - CENTERED */}
         <motion.div
-          className="absolute left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center z-40"
-          style={{ left: '40%', top: '10%' }}
+          className="absolute top-10 inset-x-0 flex flex-col items-center z-40"
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          <h1 className="text-7xl font-extrabold mb-6 bg-gradient-to-r from-yellow-300 via-orange-400 to-red-500 bg-clip-text text-transparent">
+          <h1 className="text-7xl font-extrabold mb-4 bg-gradient-to-r from-yellow-300 via-orange-400 to-red-500 bg-clip-text text-transparent">
             Galaxy Map
           </h1>
-          <p className="text-3xl text-orange-200 font-medium">
-            Choose your destination
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="text-3xl text-orange-200 font-medium">
+              Choose your destination
+            </p>
+            <Rocket className="w-6 h-6 text-yellow-300" />
+          </div>
         </motion.div>
 
         {/* Planet nodes scattered across screen - BIGGER & MORE SPREAD OUT */}
@@ -897,23 +1003,11 @@ export default function GalaxyPresentation() {
     
     return (
       <div className="relative w-full h-screen bg-black overflow-hidden">
-        {/* Animated background transition */}
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-br from-black via-gray-950 to-black"
-          initial={{ x: rocketDirection === 'right' ? '100%' : '-100%' }}
-          animate={{ x: 0 }}
-          exit={{ x: rocketDirection === 'right' ? '-100%' : '100%' }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
-        />
+        {/* Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-950 to-black" />
         
-        {/* Stars background with sliding effect */}
-        <motion.div 
-          className="absolute inset-0"
-          initial={{ x: rocketDirection === 'right' ? '100%' : '-100%' }}
-          animate={{ x: 0 }}
-          exit={{ x: rocketDirection === 'right' ? '-100%' : '100%' }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
-        >
+        {/* Stars background */}
+        <div className="absolute inset-0">
           {stars.map((star) => (
             <motion.div
               key={star.id}
@@ -939,26 +1033,15 @@ export default function GalaxyPresentation() {
               }}
             />
           ))}
-        </motion.div>
+        </div>
 
-        {/* Floating astronaut with sliding effect */}
-        <motion.div
-          initial={{ x: rocketDirection === 'right' ? '100%' : '-100%' }}
-          animate={{ x: 0 }}
-          exit={{ x: rocketDirection === 'right' ? '-100%' : '100%' }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
-        >
+        {/* Floating astronaut */}
+        <div>
           <FloatingAstronaut inView={true} />
-        </motion.div>
+        </div>
 
-        {/* Bigger Planet moved slightly left from right side */}
-        <motion.div
-          className="absolute top-16 right-24 z-40"
-          initial={{ x: rocketDirection === 'right' ? '100%' : '-100%' }}
-          animate={{ x: 0 }}
-          exit={{ x: rocketDirection === 'right' ? '-100%' : '100%' }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
-        >
+        {/* Planet */}
+        <div className="absolute top-16 right-24 z-40">
           <div className="relative w-48 h-48">
             {/* Planet ring system based on planet type - MUCH BIGGER */}
             <div className="absolute inset-0 z-0 flex items-center justify-center">
@@ -1169,79 +1252,52 @@ export default function GalaxyPresentation() {
               </span>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* 3D Gold Rocket positioned on the planet */}
+        {/* Simple Static Rocket */}
         <motion.div
           className="absolute z-50 pointer-events-none"
-          animate={{
-            left: `${rocketPosition.x}%`,
-            top: `${rocketPosition.y}%`,
-            opacity: rocketVisible ? 1 : 0,
+          style={{ 
+            left: '85%',
+            top: '8%',
+            transform: 'translate(-50%, -50%)',
+            opacity: 1
           }}
-          transition={{
-            left: {
-              duration: rocketTransitionState === 'exiting' ? 1.4 : 
-                       rocketTransitionState === 'entering' ? 1.2 : 0.5,
-              ease: rocketTransitionState === 'exiting' ? "easeIn" :
-                    rocketTransitionState === 'entering' ? "easeOut" : "easeInOut"
-            },
-            top: {
-              duration: rocketTransitionState === 'exiting' ? 1.4 : 
-                       rocketTransitionState === 'entering' ? 1.2 : 0.5,
-              ease: "easeInOut"
-            },
-            opacity: {
-              duration: 0.3,
-              ease: "easeInOut"
-            }
-          }}
-          style={{ transform: 'translate(-50%, -50%)' }}
         >
           <div className="relative">
             <motion.div
-              animate={rocketTransitionState === 'exiting' || rocketTransitionState === 'entering' ? {
-                scale: 1.8,
-                y: 0,
-              } : rocketTransitionState === 'idle' ? { 
-                rotate: [0, 3, -3, 0],
-                scale: 1.0,
+              animate={{
+                rotate: [0, 2, -2, 0],
                 y: [0, -2, 0, 2, 0]
-              } : {}}
-              transition={rocketTransitionState === 'exiting' || rocketTransitionState === 'entering' ? {
-                scale: { duration: 0.5, ease: "easeOut" },
-                y: { duration: 0.5 }
-              } : {
-                rotate: { duration: 3, repeat: Infinity, ease: "easeInOut" },
-                scale: { duration: 0.6 },
-                y: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+              }}
+              transition={{
+                rotate: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+                y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
               }}
             >
-              {/* 3D Rocket with multiple layers for depth */}
+              {/* Simple 3D Rocket */}
               <div className="relative">
-                {/* Shadow layer (darkest, back) */}
-                <div className={`absolute ${rocketTransitionState === 'exiting' || rocketTransitionState === 'entering' ? 'w-24 h-24' : 'w-16 h-16'} transform translate-x-1 translate-y-1`}>
+                {/* Shadow layer */}
+                <div className="absolute w-16 h-16 transform translate-x-1 translate-y-1">
                   <Rocket 
                     className="w-full h-full text-yellow-900 opacity-40" 
                     fill="currentColor" 
                   />
                 </div>
                 
-                {/* Main body layer (gold gradient) */}
-                <div className={`relative ${rocketTransitionState === 'exiting' || rocketTransitionState === 'entering' ? 'w-24 h-24' : 'w-16 h-16'}`}>
+                {/* Main body layer */}
+                <div className="relative w-16 h-16">
                   <Rocket 
                     className="w-full h-full transition-all duration-300" 
                     fill="url(#goldGradient)"
                     style={{
-                      filter: rocketTransitionState === 'exiting' || rocketTransitionState === 'entering'
-                        ? 'drop-shadow(0 0 35px rgba(255,215,0,1)) drop-shadow(0 0 70px rgba(255,165,0,0.9)) drop-shadow(0 0 100px rgba(255,140,0,0.7)) drop-shadow(0 0 140px rgba(255,69,0,0.5))'
-                        : 'drop-shadow(0 0 12px rgba(255,215,0,0.7)) drop-shadow(0 0 24px rgba(255,165,0,0.5))'
+                      filter: 'drop-shadow(0 0 12px rgba(255,215,0,0.7)) drop-shadow(0 0 24px rgba(255,165,0,0.5))'
                     }}
                   />
                 </div>
                 
-                {/* Highlight layer (lightest, front) */}
-                <div className={`absolute top-0 left-0 ${rocketTransitionState === 'exiting' || rocketTransitionState === 'entering' ? 'w-24 h-24' : 'w-16 h-16'} transform -translate-x-0.5 -translate-y-0.5 opacity-60`}>
+                {/* Highlight layer */}
+                <div className="absolute top-0 left-0 w-16 h-16 transform -translate-x-0.5 -translate-y-0.5 opacity-60">
                   <Rocket 
                     className="w-full h-full text-yellow-200" 
                     fill="currentColor" 
@@ -1250,12 +1306,12 @@ export default function GalaxyPresentation() {
                 
                 {/* Metallic shine effect */}
                 <motion.div
-                  className={`absolute top-1 left-2 ${rocketTransitionState === 'exiting' || rocketTransitionState === 'entering' ? 'w-4 h-10' : 'w-2 h-6'} bg-gradient-to-b from-white to-transparent opacity-80 rounded-full blur-sm`}
+                  className="absolute top-1 left-2 w-2 h-6 bg-gradient-to-b from-white to-transparent opacity-80 rounded-full blur-sm"
                   animate={{
-                    opacity: rocketTransitionState === 'exiting' || rocketTransitionState === 'entering' ? [0.8, 1, 0.8] : [0.6, 0.9, 0.6],
+                    opacity: [0.6, 0.9, 0.6],
                   }}
                   transition={{
-                    duration: rocketTransitionState === 'exiting' || rocketTransitionState === 'entering' ? 0.3 : 2,
+                    duration: 2,
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
@@ -1281,71 +1337,16 @@ export default function GalaxyPresentation() {
               </svg>
             </motion.div>
             
-            {/* Enhanced rocket trail during transitions */}
-            {(rocketTransitionState === 'exiting' || rocketTransitionState === 'entering') && (
-              <div className="absolute left-1/2 top-full transform -translate-x-1/2">
-                {[...Array(12)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute rounded-full"
-                    style={{
-                      width: `${16 - i * 1}px`,
-                      height: `${20 + i * 4}px`,
-                      left: '50%',
-                      top: `${i * 8}px`,
-                      transform: rocketDirection === 'right' ? 'translateX(-50%)' : 'translateX(-50%) rotate(180deg)',
-                      background: `linear-gradient(${rocketDirection === 'right' ? '180deg' : '0deg'}, 
-                        rgba(255, 215, 0, ${1.0 - i * 0.06}) 0%, 
-                        rgba(255, 165, 0, ${0.8 - i * 0.05}) 25%, 
-                        rgba(255, 140, 0, ${0.6 - i * 0.04}) 50%, 
-                        rgba(255, 69, 0, ${0.4 - i * 0.03}) 75%, 
-                        rgba(220, 38, 127, ${0.2 - i * 0.02}) 90%, 
-                        transparent 100%)`
-                    }}
-                    animate={{
-                      opacity: [1.0, 0.3, 1.0],
-                      scaleY: [1, 2, 1],
-                      scaleX: [0.6, 1.8, 0.6]
-                    }}
-                    transition={{
-                      duration: 0.12,
-                      repeat: Infinity,
-                      delay: i * 0.025,
-                      ease: "easeInOut"
-                    }}
-                  />
-                ))}
-              </div>
-            )}
-            
-            {/* Engine glow effect */}
-            {(rocketTransitionState === 'exiting' || rocketTransitionState === 'entering') && (
-              <motion.div
-                className={`absolute ${rocketDirection === 'right' ? '-bottom-3' : '-top-3'} left-1/2 transform -translate-x-1/2 w-16 h-16 rounded-full opacity-80 blur-lg`}
-                style={{
-                  background: 'radial-gradient(circle, rgba(255,215,0,1) 0%, rgba(255,165,0,0.8) 30%, rgba(255,69,0,0.6) 60%, rgba(220,38,127,0.4) 80%, transparent 100%)'
-                }}
-                animate={{
-                  scale: [1, 2, 1],
-                  opacity: [0.8, 1, 0.8]
-                }}
-                transition={{
-                  duration: 0.25,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-              />
-            )}
+            {/* Removed all rocket trail and engine glow effects */}
           </div>
         </motion.div>
 
         {/* Planet info modal - main content area */}
         <motion.div
           className="absolute inset-0 flex items-center justify-center p-8 z-30"
-          initial={{ opacity: 0, x: rocketDirection === 'right' ? '100%' : '-100%' }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: rocketDirection === 'right' ? '-100%' : '100%' }}
-          transition={{ duration: 1.5, delay: isTransitioning ? 2.2 : 0, ease: "easeInOut" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5, ease: "easeInOut" }}
         >
           <div className={`w-full max-w-4xl p-12 bg-gradient-to-br ${planet.color}/20 backdrop-blur-xl rounded-3xl border border-orange-500/30 text-white shadow-2xl`}>
             <div className="text-center mb-8">

@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Custom cursor using orange card image with glow effect */
+*, html, body {
+  cursor: url('/orange-card-cursor.png') 32 20, auto;
+}
+
+/* Interactive elements with orange pointer - no card image */
+button, a, input, select, textarea, [role="button"], [tabindex], .cursor-pointer {
+  cursor: pointer !important;
+}
+
 /* Custom animations for the Mars presentation */
 @keyframes mars-glow {
   0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.5); }
