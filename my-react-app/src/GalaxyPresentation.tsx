@@ -11,6 +11,7 @@ interface Planet {
   color: string;
   size: string;
   ringStyle: string;
+  image: string;
   content: {
     title: string;
     subtitle: string;
@@ -21,96 +22,101 @@ interface Planet {
 const planets: Planet[] = [
   {
     id: "launch",
-    name: "Launch Pad Alpha",
+    name: "Smoke Test Station",
     position: { x: 12, y: 28 },
     icon: Rocket,
     color: "from-red-800 to-red-600",
     size: "large",
     ringStyle: "double",
+    image: "placeholderImage",
     content: {
-      title: "🚀 Mission Launch: Welcome to Gemini!",
-      subtitle: "First Steps into the Crypto Universe",
+      title: "🧪 Mobile Testing Mission Control",
+      subtitle: "Where Quality Assurance Meets the Stars",
       details: [
-        "🌟 Joined the legendary Gemini crew as a software engineering intern",
-        "📚 Dove into the intern onboarding Confluence page - making it even better for future astronauts",
-        "🎯 Got oriented in the vast Gemini galaxy with all its moving parts",
-        "⭐ Ready to explore the crypto cosmos and make my mark!"
+        "Wrote and maintained mobile smoke tests that became the backbone of our testing pipeline.",
+        "Learned mobile UI automation from the ground up, diving deep into testing frameworks and best practices.",
+        "Revisited and refined smoke tests later in my internship, improving their reliability and coverage.",
+        "Discovered the critical importance of test reliability and how automated testing creates value for the entire team."
       ]
     }
   },
   {
     id: "codebase",
-    name: "Planet TypeScript",
+    name: "Auth Outpost",
     position: { x: 24, y: 66 },
     icon: Code2,
     color: "from-red-400 to-pink-500",
     size: "medium",
     ringStyle: "thin",
+    image: "placeholderImage",
     content: {
-      title: "💻 Coding Adventures in Deep Space",
-      subtitle: "Where Frontend Magic Meets Crypto Reality",
+      title: "🔐 Legacy Code Archaeology",
+      subtitle: "Debugging Ancient Systems in Deep Space",
       details: [
-        "🔧 Built the frontend for manual AAN tooling - making user experiences silky smooth",
-        "📱 Mastered mobile smoke tests and learned the art of UI testing",
-        "🎨 Fell in love with frontend/mobile UI coding - it's like painting with pixels!",
-        "🛠️ Learned TypeScript from scratch and made interfaces so user-friendly they practically read minds"
+        "Fixed a tricky AU bug where users were getting stuck after declining invites, solving a real user pain point.",
+        "Cleaned up and modernized legacy AU logic and reducer code that hadn't been touched in ages.",
+        "Wrote comprehensive test coverage for edge cases to prevent future regressions.",
+        "Learned the art of debugging legacy code and understanding complex data flows in large systems."
       ]
     }
   },
   {
     id: "impact",
-    name: "Social Satellite",
+    name: "Filter Forge",
     position: { x: 43, y: 43 },
     icon: Globe,
     color: "from-red-600 to-orange-500",
     size: "medium",
     ringStyle: "wide",
+    image: "placeholderImage",
     content: {
-      title: "📱 Going Viral in the Twitterverse",
-      subtitle: "When Your Posts Reach Orbit",
+      title: "🎛️ Transaction Filter Command Center",
+      subtitle: "Crafting the Perfect Mobile UI Experience",
       details: [
-        "🐦 Got my very own Twitter account - welcome to the social media space program!",
-        "🚀 First two posts absolutely took off - ~80k views each!",
-        "🌟 Got reposted by so many amazing people in the crypto community",
-        "💫 Discovered that sharing your journey can inspire others to reach for the stars too"
+        "Built the complete transaction filter UI for mobile from design mockups to production code.",
+        "Integrated seamlessly with Redux state management and existing navigation structure.",
+        "Delivered a polished end-to-end feature that users could immediately benefit from.",
+        "Learned component design principles and how to create intuitive user interfaces that feel natural."
       ]
     }
   },
   {
     id: "bugfixes",
-    name: "Debug Station Beta",
+    name: "Social Satellite",
     position: { x: 65, y: 18 },
     icon: Brain,
     color: "from-orange-600 to-orange-400",
     size: "small",
-    ringStyle: "double",
+    ringStyle: "thick",
+    image: "placeholderImage",
     content: {
-      title: "🐛 Bug Hunting in the Code Asteroid Belt",
-      subtitle: "Where Old Code Goes to Get Fixed",
+      title: "🌟 Interpersonal Growth in Orbit",
+      subtitle: "Building Connections Across the Galaxy",
       details: [
-        "🔍 Fixed a sneaky AU bug that was trapping users after declining invites",
-        "📜 Explored ancient code that hadn't been touched since it was first written",
-        "🧪 Learned the dark arts of test writing for complex bug fixes",
-        "🎭 Created dozens of test accounts - basically became a digital identity wizard"
+        "Had around 8 coffee chats with PMs and engineers, learning about different career paths and perspectives.",
+        "Shared my internship journey on Twitter, reaching ~80k views and getting reposted by Gemini's official accounts.",
+        "Connected with fellow interns and built lasting relationships with my cohort.",
+        "Learned about the PM path through software engineering and the importance of reaching out to build your network."
       ]
     }
   },
   {
     id: "knowledge",
-    name: "Wisdom Nebula",
+    name: "Orbit of Extras",
     position: { x: 75, y: 64 },
     icon: Target,
     color: "from-yellow-500 to-orange-300",
     size: "large",
     ringStyle: "triple",
+    image: "placeholderImage",
     content: {
-      title: "🧠 Learning Laboratory: The Big Picture",
-      subtitle: "Coffee Chats, Credit Cards, and Cosmic Insights",
+      title: "✨ Small Wins and Bonus Missions",
+      subtitle: "Supporting the Team in Meaningful Ways",
       details: [
-        "☕ Had ~8 coffee chats with PMs and fellow astronauts - each one a masterclass",
-        "💳 Discovered the incredible complexity behind credit cards (shoutout to Andrew's 'Anatomy of the Swipe'!)",
-        "🏛️ Learned how compliance and KYC keep the crypto universe safe and legal",
-        "🌐 Realized Gemini is like a universe within a universe - compliance, legal, mobile, web, CC, onchain... mind blown!"
+        "Wrote comprehensive intern onboarding documentation to help future interns navigate their first weeks.",
+        "Fixed close button bugs and other small UI issues that improved the overall user experience.",
+        "Created dozens of test accounts for various testing scenarios, becoming the team's go-to account wizard.",
+        "Helped polish the AAN UI and learned how attention to detail and small improvements make a big difference."
       ]
     }
   }
@@ -225,6 +231,7 @@ export default function GalaxyPresentation() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [rocketLaunched, setRocketLaunched] = useState(false);
   const [coverFadingOut, setCoverFadingOut] = useState(false);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   // REMOVED: All rocket state variables for movement
   
   // Generate twinkling stars
@@ -482,7 +489,7 @@ export default function GalaxyPresentation() {
             }}
           >
             <Rocket 
-              className="w-16 h-16 drop-shadow-2xl" 
+              className="w-48 h-48 drop-shadow-2xl" 
               fill="url(#goldGradient)"
               style={{
                 filter: 'drop-shadow(0 0 20px rgba(255,215,0,0.8)) drop-shadow(0 0 40px rgba(255,165,0,0.6))'
@@ -588,7 +595,7 @@ export default function GalaxyPresentation() {
             
             {/* Third line - Final Presentation */}
             <motion.div 
-              className="text-4xl font-light bg-gradient-to-r from-amber-100 via-yellow-200 to-orange-200 bg-clip-text text-transparent leading-relaxed tracking-widest mt-6"
+              className="text-7xl font-light bg-gradient-to-r from-amber-100 via-yellow-200 to-orange-200 bg-clip-text text-transparent leading-relaxed tracking-widest mt-6"
               animate={{
                 textShadow: [
                   "0 0 8px rgba(245, 158, 11, 0.2)",
@@ -607,7 +614,7 @@ export default function GalaxyPresentation() {
           </motion.div>
           
           <motion.button
-            className="group relative px-16 py-6 bg-gradient-to-r from-orange-500 to-red-600 text-white text-2xl font-bold rounded-full border-2 border-yellow-400 shadow-lg shadow-orange-500/50 overflow-hidden mt-8"
+            className="group relative px-16 py-6 bg-gradient-to-r from-orange-500 to-red-600 text-white text-2xl font-bold rounded-full border-2 border-yellow-400 shadow-lg shadow-orange-500/50 overflow-hidden -mt-12"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 1.4 }}
@@ -1406,8 +1413,132 @@ export default function GalaxyPresentation() {
                 </motion.div>
               ))}
             </motion.div>
+
+            {/* Video Demo Button - Only show for Filter Forge planet */}
+            {planet.id === 'impact' && (
+              <motion.div
+                className="flex justify-center mt-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.2 }}
+              >
+                <motion.button
+                  className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-lg font-bold rounded-2xl border-2 border-blue-400/50 shadow-lg shadow-blue-500/30 overflow-hidden"
+                  onClick={() => setIsVideoModalOpen(true)}
+                  whileHover={{ 
+                    scale: 1.05,
+                    boxShadow: "0 0 30px rgba(59, 130, 246, 0.8), 0 0 60px rgba(147, 51, 234, 0.4)"
+                  }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  {/* Animated background */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-2xl opacity-0 group-hover:opacity-20"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                  />
+                  
+                  {/* Button content */}
+                  <span className="relative z-10 flex items-center gap-3">
+                    🎬 Watch the Filter in Action!
+                  </span>
+                </motion.button>
+              </motion.div>
+            )}
           </div>
         </motion.div>
+
+        {/* Video Modal */}
+        <AnimatePresence>
+          {isVideoModalOpen && (
+            <motion.div
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              {/* Backdrop */}
+              <motion.div
+                className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsVideoModalOpen(false)}
+              />
+              
+              {/* Modal Content */}
+              <motion.div
+                className="relative w-full max-w-4xl aspect-video bg-black/90 rounded-3xl border-2 border-blue-500/50 shadow-2xl shadow-blue-500/30 overflow-hidden"
+                initial={{ scale: 0.8, opacity: 0, y: 50 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.8, opacity: 0, y: 50 }}
+                transition={{ 
+                  duration: 0.4, 
+                  ease: "easeOut",
+                  type: "spring",
+                  bounce: 0.2 
+                }}
+              >
+                {/* Close Button */}
+                <motion.button
+                  className="absolute top-4 right-4 z-10 w-12 h-12 bg-red-500/80 hover:bg-red-500 rounded-full flex items-center justify-center text-white text-xl font-bold transition-colors backdrop-blur-sm"
+                  onClick={() => setIsVideoModalOpen(false)}
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  ✕
+                </motion.button>
+                
+                {/* Holographic Frame Effect */}
+                <div className="absolute inset-0 rounded-3xl">
+                  <motion.div
+                    className="absolute inset-0 border-2 border-blue-400/40 rounded-3xl"
+                    animate={{
+                      boxShadow: [
+                        "inset 0 0 20px rgba(59, 130, 246, 0.3)",
+                        "inset 0 0 40px rgba(147, 51, 234, 0.4)",
+                        "inset 0 0 20px rgba(59, 130, 246, 0.3)"
+                      ]
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut"
+                    }}
+                  />
+                </div>
+                
+                {/* Video Container */}
+                <div className="relative w-full h-full p-4">
+                  <video
+                    className="w-full h-full object-contain rounded-2xl"
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                  >
+                    <source src="/images/transactions_filter_copy.mp4" type="video/mp4" />
+                    <source src="/src/assets/images/transactions_filter_copy.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+                
+                {/* Mission Control Style Caption */}
+                <motion.div
+                  className="absolute bottom-6 left-1/2 transform -translate-x-1/2 px-6 py-3 bg-black/70 backdrop-blur-sm rounded-full border border-blue-400/30"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                >
+                  <span className="text-blue-300 font-medium text-sm">
+                    🎛️ Transaction Filter: Mission Accomplished
+                  </span>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Back to Galaxy Map Button */}
         <motion.button
