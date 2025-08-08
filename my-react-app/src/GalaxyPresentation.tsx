@@ -2,7 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Rocket, Code2, Brain, Target, Globe, ChevronLeft, ChevronRight, User } from "lucide-react";
 import astronautImage from "./images/astronaut.png";
-import transactionFilterVideo from "./images/transactions_filter copy.mp4"; 
+import transactionFilterVideo from "./images/transactions_filter copy.mp4";
+import finalDeclineFixVideo from "./images/final_decline_fix copy.mp4";
+import blackCard from "./images/black-card.png";
+import orangeCard from "./images/orange-card.png";
+import pinkCard from "./images/pink-card.png";
+import silverCard from "./images/silver-card.png";
+import blueCard from "./images/blue-card.png"; 
 
 interface Planet {
   id: string;
@@ -233,7 +239,20 @@ export default function GalaxyPresentation() {
   const [rocketLaunched, setRocketLaunched] = useState(false);
   const [coverFadingOut, setCoverFadingOut] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [currentVideo, setCurrentVideo] = useState<string>('');
   // REMOVED: All rocket state variables for movement
+
+  // Helper function to get credit card image for each planet
+  const getCardImage = (planetId: string) => {
+    switch (planetId) {
+      case 'launch': return blackCard;      // Smoke Test Station (red planet)
+      case 'codebase': return pinkCard;     // Auth Outpost (pink planet)  
+      case 'impact': return silverCard;     // Filter Forge (orange planet)
+      case 'bugfixes': return orangeCard;   // Social Satellite (orange planet)
+      case 'knowledge': return blueCard;    // Orbit of Extras (yellow planet)
+      default: return blackCard;
+    }
+  };
   
   // Generate twinkling stars
   const stars = Array.from({ length: 150 }, (_, i) => ({
@@ -459,7 +478,7 @@ export default function GalaxyPresentation() {
         {rocketLaunched && (
           <motion.div
             className="absolute z-40 pointer-events-none"
-            initial={{ x: "-50vw", y: "50vh" }}
+            initial={{ x: "-50vw", y: "5vh" }}
             animate={{ 
               x: "110vw",
               y: "-10vh"
@@ -599,7 +618,7 @@ export default function GalaxyPresentation() {
           </motion.div>
           
           <motion.button
-            className="group relative px-24 py-8 bg-gradient-to-r from-orange-500 to-red-600 text-white text-3xl font-bold rounded-full border-2 border-yellow-400 shadow-lg shadow-orange-500/50 overflow-hidden -mt-12"
+            className="group relative px-24 py-8 bg-gradient-to-r from-orange-500 to-red-600 text-white text-3xl font-bold rounded-full border-2 border-yellow-400 shadow-lg shadow-orange-500/50 overflow-hidden mt-2"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 1.4 }}
@@ -714,7 +733,8 @@ export default function GalaxyPresentation() {
 
         {/* Galaxy map title - CENTERED */}
         <motion.div
-          className="absolute top-10 inset-x-0 flex flex-col items-center z-40"
+          className="absolute inset-x-0 flex flex-col items-center z-40"
+          style={{ top: 'calc(2.5rem + 1vh)' }}
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
@@ -1053,7 +1073,7 @@ export default function GalaxyPresentation() {
 
         {/* Planet */}
         <div className="absolute top-16 right-24 z-40">
-          <div className="relative w-48 h-48">
+          <div className="relative w-44 h-44">
             {/* Planet ring system based on planet type - MUCH BIGGER */}
             <div className="absolute inset-0 z-0 flex items-center justify-center">
               {planet.ringStyle === 'double' && (
@@ -1252,7 +1272,7 @@ export default function GalaxyPresentation() {
             </div>
             
             {/* Planet surface */}
-            <div className={`relative w-48 h-48 rounded-full bg-gradient-to-br ${planet.color} border-4 border-white/40 flex items-center justify-center shadow-2xl`}>
+            <div className={`relative w-44 h-44 rounded-full bg-gradient-to-br ${planet.color} border-4 border-white/40 flex items-center justify-center shadow-2xl`}>
               <div className="absolute inset-0 rounded-full bg-gradient-to-t from-transparent via-white/15 to-white/25" />
               <div className="absolute inset-0 rounded-full bg-gradient-radial from-transparent via-transparent to-black/20" />
               <span className="relative text-lg font-bold text-white text-center px-3 z-10" style={{
@@ -1269,8 +1289,8 @@ export default function GalaxyPresentation() {
         <motion.div
           className="absolute z-50 pointer-events-none"
           style={{ 
-            left: '85%',
-            top: '10%',
+            left: '85.5%',
+            top: '10.5%',
             transform: 'translate(-50%, -50%)',
             opacity: 1
           }}
@@ -1289,7 +1309,7 @@ export default function GalaxyPresentation() {
               {/* Simple 3D Rocket */}
               <div className="relative">
                 {/* Shadow layer */}
-                <div className="absolute w-16 h-16 transform translate-x-1 translate-y-1">
+                <div className="absolute w-14 h-14 transform translate-x-1 translate-y-1">
                   <Rocket 
                     className="w-full h-full text-yellow-900 opacity-40" 
                     fill="currentColor" 
@@ -1297,7 +1317,7 @@ export default function GalaxyPresentation() {
                 </div>
                 
                 {/* Main body layer */}
-                <div className="relative w-16 h-16">
+                <div className="relative w-14 h-14">
                   <Rocket 
                     className="w-full h-full transition-all duration-300" 
                     fill="url(#goldGradient)"
@@ -1308,7 +1328,7 @@ export default function GalaxyPresentation() {
                 </div>
                 
                 {/* Highlight layer */}
-                <div className="absolute top-0 left-0 w-16 h-16 transform -translate-x-0.5 -translate-y-0.5 opacity-60">
+                <div className="absolute top-0 left-0 w-14 h-14 transform -translate-x-0.5 -translate-y-0.5 opacity-60">
                   <Rocket 
                     className="w-full h-full text-yellow-200" 
                     fill="currentColor" 
@@ -1352,85 +1372,122 @@ export default function GalaxyPresentation() {
           </div>
         </motion.div>
 
-        {/* Planet info modal - main content area */}
+        {/* Planet info with credit card - main content area */}
         <motion.div
           className="absolute inset-0 flex items-center justify-center p-8 z-30"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5, ease: "easeInOut" }}
         >
-          <div className={`w-full max-w-4xl p-12 bg-gradient-to-br ${planet.color}/20 backdrop-blur-xl rounded-3xl border border-orange-500/30 text-white shadow-2xl`}>
-            <div className="text-center mb-8">
+          <div className="w-full max-w-5xl">
+            {/* Title and subtitle */}
+            <div className="text-center mb-16">
               <motion.h2
-                className="text-5xl font-extrabold mb-4 bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent"
+                className="text-5xl font-extrabold mb-4 text-white"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
+                style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.8)' }}
               >
                 {planet.content.title}
               </motion.h2>
-              <motion.p
-                className="text-2xl text-orange-200 font-medium"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-              >
-                {planet.content.subtitle}
-              </motion.p>
             </div>
-            
+
+            {/* Credit card with content */}
             <motion.div
-              className="grid grid-cols-1 gap-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
+              className="relative w-full max-w-5xl mx-auto"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.6, duration: 0.8 }}
             >
-              {planet.content.details.map((detail, idx) => (
-                <motion.div
-                  key={idx}
-                  className="p-6 bg-black/30 rounded-xl border border-white/10 hover:bg-black/40 transition-colors"
-                  initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.7 + idx * 0.15 }}
-                >
-                  <p className="text-xl font-medium leading-relaxed">{detail}</p>
-                </motion.div>
-              ))}
+              {/* Credit card container with fixed 8:5 aspect ratio */}
+              <div 
+                className="relative w-full aspect-[8/5] rounded-2xl overflow-hidden shadow-2xl hover:shadow-3xl transition-all duration-500"
+                style={{
+                  backgroundImage: `url(${getCardImage(planet.id)})`,
+                  backgroundSize: '102%',
+                  backgroundPosition: 'center',
+                  backgroundRepeat: 'no-repeat',
+                  boxShadow: '0 0 40px rgba(255, 255, 255, 0.3), 0 8px 32px rgba(0, 0, 0, 0.3)'
+                }}
+              >
+                {/* Video Demo Button - Top Right Corner */}
+                {(planet.id === 'impact' || planet.id === 'codebase') && (
+                  <motion.div
+                    className="absolute top-4 right-4 z-20"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1.0 }}
+                  >
+                    <motion.button
+                      className="group relative px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-bold rounded-xl border-2 border-blue-400/50 shadow-lg shadow-blue-500/30 overflow-hidden"
+                      onClick={() => {
+                        if (planet.id === 'impact') {
+                          setCurrentVideo(transactionFilterVideo);
+                        } else if (planet.id === 'codebase') {
+                          setCurrentVideo(finalDeclineFixVideo);
+                        }
+                        setIsVideoModalOpen(true);
+                      }}
+                      whileHover={{ 
+                        scale: 1.05,
+                        x: -2,
+                        boxShadow: "0 0 25px rgba(59, 130, 246, 0.8), 0 0 50px rgba(147, 51, 234, 0.4)"
+                      }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      {/* Animated background */}
+                      <motion.div
+                        className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-xl opacity-0 group-hover:opacity-20"
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                      />
+                      
+                      {/* Button content */}
+                      <span className="relative z-10 flex items-center gap-2">
+                        {planet.id === 'impact' ? '🎬 Watch Demo' : '🎬 Watch Demo'}
+                      </span>
+                    </motion.button>
+                  </motion.div>
+                )}
+
+                {/* Content positioned to avoid card design elements */}
+                <div className="relative z-10 h-full flex items-center">
+                  {/* Text content positioned on left side of card - shifted down */}
+                  <div className="w-full pl-8 pr-[35%] py-16 mt-6">
+                    <div className="space-y-6">
+                      {planet.content.details.map((detail, idx) => (
+                        <motion.div
+                          key={idx}
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 0.8 + idx * 0.15 }}
+                        >
+                          <p 
+                            className="text-white font-medium leading-relaxed text-lg font-space flex items-start gap-3"
+                            style={{
+                              textShadow: '1px 1px 2px rgba(0,0,0,0.3)',
+                              fontFeatureSettings: '"liga" 1, "kern" 1',
+                              letterSpacing: '0.01em'
+                            }}
+                          >
+                            <span className="text-white text-sm mt-1 flex-shrink-0" style={{ filter: 'brightness(0) invert(1)' }}>🚀</span>
+                            <span>{detail}</span>
+                          </p>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Subtle overlay for enhanced text readability without blocking card features */}
+                <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-black/20" />
+              </div>
             </motion.div>
 
-            {/* Video Demo Button - Only show for Filter Forge planet */}
-            {planet.id === 'impact' && (
-              <motion.div
-                className="flex justify-center mt-8"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2 }}
-              >
-                <motion.button
-                  className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white text-lg font-bold rounded-2xl border-2 border-blue-400/50 shadow-lg shadow-blue-500/30 overflow-hidden"
-                  onClick={() => setIsVideoModalOpen(true)}
-                  whileHover={{ 
-                    scale: 1.05,
-                    boxShadow: "0 0 30px rgba(59, 130, 246, 0.8), 0 0 60px rgba(147, 51, 234, 0.4)"
-                  }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  {/* Animated background */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-2xl opacity-0 group-hover:opacity-20"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                  />
-                  
-                  {/* Button content */}
-                  <span className="relative z-10 flex items-center gap-3">
-                    🎬 Watch the Filter in Action!
-                  </span>
-                </motion.button>
-              </motion.div>
-            )}
           </div>
         </motion.div>
+
 
         {/* Video Modal */}
         <AnimatePresence>
@@ -1506,7 +1563,7 @@ export default function GalaxyPresentation() {
                     autoPlay
                     muted
                     loop
-                    src={transactionFilterVideo}
+                    src={currentVideo}
                   >
                     Your browser does not support the video tag.
                   </video>

@@ -2,9 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom cursor using sharp orange card image */
+/* Set Inter as the default font family */
+body, html {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+/* Custom cursor using horizontally flipped rocket emoji - fixed encoding */
 *, html, body {
-  cursor: url('/orange-card-cursor.png') 36 22, auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ctext x='24' y='30' font-size='36' text-anchor='middle' transform='scale(-1, 1) translate(-48, 0)' fill='%23ff8800'%3E🚀%3C/text%3E%3C/svg%3E") 24 24, auto;
 }
 
 /* Interactive elements with orange pointer - no card image */
