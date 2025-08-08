@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Rocket, Code2, Brain, Target, Globe, ChevronLeft, ChevronRight, User } from "lucide-react";
-import astronautImage from "./images/astronaut.png"; 
+import astronautImage from "./images/astronaut.png";
+import transactionFilterVideo from "./images/transactions_filter copy.mp4"; 
 
 interface Planet {
   id: string;
@@ -30,7 +31,7 @@ const planets: Planet[] = [
     ringStyle: "double",
     image: "placeholderImage",
     content: {
-      title: "🧪 Mobile Testing Mission Control",
+      title: "Mobile Testing Mission Control",
       subtitle: "Where Quality Assurance Meets the Stars",
       details: [
         "Wrote and maintained mobile smoke tests that became the backbone of our testing pipeline.",
@@ -50,7 +51,7 @@ const planets: Planet[] = [
     ringStyle: "thin",
     image: "placeholderImage",
     content: {
-      title: "🔐 Legacy Code Archaeology",
+      title: "Legacy Code Archaeology",
       subtitle: "Debugging Ancient Systems in Deep Space",
       details: [
         "Fixed a tricky AU bug where users were getting stuck after declining invites, solving a real user pain point.",
@@ -70,7 +71,7 @@ const planets: Planet[] = [
     ringStyle: "wide",
     image: "placeholderImage",
     content: {
-      title: "🎛️ Transaction Filter Command Center",
+      title: "Transaction Filter Command Center",
       subtitle: "Crafting the Perfect Mobile UI Experience",
       details: [
         "Built the complete transaction filter UI for mobile from design mockups to production code.",
@@ -90,7 +91,7 @@ const planets: Planet[] = [
     ringStyle: "thick",
     image: "placeholderImage",
     content: {
-      title: "🌟 Interpersonal Growth in Orbit",
+      title: "Interpersonal Growth in Orbit",
       subtitle: "Building Connections Across the Galaxy",
       details: [
         "Had around 8 coffee chats with PMs and engineers, learning about different career paths and perspectives.",
@@ -110,7 +111,7 @@ const planets: Planet[] = [
     ringStyle: "triple",
     image: "placeholderImage",
     content: {
-      title: "✨ Small Wins and Bonus Missions",
+      title: "Small Wins and Bonus Missions",
       subtitle: "Supporting the Team in Meaningful Ways",
       details: [
         "Wrote comprehensive intern onboarding documentation to help future interns navigate their first weeks.",
@@ -360,6 +361,11 @@ export default function GalaxyPresentation() {
         goToNextSlide();
       } else if (event.key === 'ArrowLeft') {
         goToPrevSlide();
+      } else if (event.key === 'Escape') {
+        // If on a planet detail page (slides 2+), go back to galaxy map (slide 1)
+        if (currentSlideIndex >= 2) {
+          setCurrentSlideIndex(1);
+        }
       }
     };
 
@@ -453,10 +459,10 @@ export default function GalaxyPresentation() {
         {rocketLaunched && (
           <motion.div
             className="absolute z-40 pointer-events-none"
-            initial={{ x: "-50vw", y: "8vh" }}
+            initial={{ x: "-50vw", y: "50vh" }}
             animate={{ 
-              x: "115vw",
-              y: ["8vh", "10vh", "-10vh"]
+              x: "110vw",
+              y: "-10vh"
             }}
             transition={{ 
               duration: 4,
@@ -477,16 +483,7 @@ export default function GalaxyPresentation() {
             }}
           >
           <motion.div
-            className="relative transform rotate-[25deg]"
-            animate={{
-              rotate: [25, 28, 22, 25],
-              scale: [1, 1.1, 1]
-            }}
-            transition={{
-              duration: 0.8,
-              repeat: 4,
-              ease: "easeInOut"
-            }}
+            className="relative transform rotate-[15deg]"
           >
             <Rocket 
               className="w-48 h-48 drop-shadow-2xl" 
@@ -577,18 +574,6 @@ export default function GalaxyPresentation() {
             {/* Second line - InternSHIP (emphasized) */}
             <motion.div 
               className="text-8xl font-black bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 bg-clip-text text-transparent leading-none tracking-wide"
-              animate={{
-                textShadow: [
-                  "0 0 15px rgba(251, 146, 60, 0.4)",
-                  "0 0 20px rgba(251, 146, 60, 0.5)",
-                  "0 0 15px rgba(251, 146, 60, 0.4)"
-                ]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
             >
               Bella's InternSHIP
             </motion.div>
@@ -614,7 +599,7 @@ export default function GalaxyPresentation() {
           </motion.div>
           
           <motion.button
-            className="group relative px-16 py-6 bg-gradient-to-r from-orange-500 to-red-600 text-white text-2xl font-bold rounded-full border-2 border-yellow-400 shadow-lg shadow-orange-500/50 overflow-hidden -mt-12"
+            className="group relative px-24 py-8 bg-gradient-to-r from-orange-500 to-red-600 text-white text-3xl font-bold rounded-full border-2 border-yellow-400 shadow-lg shadow-orange-500/50 overflow-hidden -mt-12"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 1.4 }}
@@ -976,9 +961,9 @@ export default function GalaxyPresentation() {
                   <div className="absolute inset-0 rounded-full bg-gradient-radial from-transparent via-transparent to-black/10" />
                   
                   {/* Planet name with better styling */}
-                  <span className="relative text-base font-bold text-white text-center px-3 leading-tight z-10" style={{
+                  <span className="relative text-lg font-bold text-white text-center px-3 leading-tight z-10" style={{
                     textShadow: '3px 3px 6px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.8)',
-                    fontSize: '0.9rem'
+                    fontSize: '1.1rem'
                   }}>
                     {planet.name}
                   </span>
@@ -1407,7 +1392,6 @@ export default function GalaxyPresentation() {
                   initial={{ opacity: 0, x: 50 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.7 + idx * 0.15 }}
-                  whileHover={{ scale: 1.02 }}
                 >
                   <p className="text-xl font-medium leading-relaxed">{detail}</p>
                 </motion.div>
@@ -1469,7 +1453,12 @@ export default function GalaxyPresentation() {
               
               {/* Modal Content */}
               <motion.div
-                className="relative w-full max-w-4xl aspect-video bg-black/90 rounded-3xl border-2 border-blue-500/50 shadow-2xl shadow-blue-500/30 overflow-hidden"
+                className="relative bg-black/90 rounded-3xl border-2 border-blue-500/50 shadow-2xl shadow-blue-500/30 overflow-hidden"
+                style={{
+                  width: '45vh',
+                  height: '94vh',
+                  aspectRatio: '100/220'
+                }}
                 initial={{ scale: 0.8, opacity: 0, y: 50 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
                 exit={{ scale: 0.8, opacity: 0, y: 50 }}
@@ -1482,10 +1471,10 @@ export default function GalaxyPresentation() {
               >
                 {/* Close Button */}
                 <motion.button
-                  className="absolute top-4 right-4 z-10 w-12 h-12 bg-red-500/80 hover:bg-red-500 rounded-full flex items-center justify-center text-white text-xl font-bold transition-colors backdrop-blur-sm"
+                  className="absolute top-4 right-4 z-10 w-8 h-8 bg-gray-600/60 hover:bg-gray-500/80 rounded-full flex items-center justify-center text-gray-200 hover:text-white text-sm transition-colors backdrop-blur-sm"
                   onClick={() => setIsVideoModalOpen(false)}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
                   ✕
                 </motion.button>
@@ -1517,24 +1506,11 @@ export default function GalaxyPresentation() {
                     autoPlay
                     muted
                     loop
+                    src={transactionFilterVideo}
                   >
-                    <source src="/images/transactions_filter_copy.mp4" type="video/mp4" />
-                    <source src="/src/assets/images/transactions_filter_copy.mp4" type="video/mp4" />
                     Your browser does not support the video tag.
                   </video>
                 </div>
-                
-                {/* Mission Control Style Caption */}
-                <motion.div
-                  className="absolute bottom-6 left-1/2 transform -translate-x-1/2 px-6 py-3 bg-black/70 backdrop-blur-sm rounded-full border border-blue-400/30"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 }}
-                >
-                  <span className="text-blue-300 font-medium text-sm">
-                    🎛️ Transaction Filter: Mission Accomplished
-                  </span>
-                </motion.div>
               </motion.div>
             </motion.div>
           )}
@@ -1547,7 +1523,7 @@ export default function GalaxyPresentation() {
           disabled={isTransitioning}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 3.5 }}
+          transition={{ delay: 0.8 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
         >
