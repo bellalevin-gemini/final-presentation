@@ -875,36 +875,70 @@ export default function GalaxyPresentation() {
                   )}
                   
                   {planet.ringStyle === 'thick' && (
-                    <motion.div
-                      className="absolute"
-                      style={{
-                        width: '330px',
-                        height: '100px',
-                        transform: 'rotateX(75deg)',
-                        borderRadius: '50%',
-                        background: planet.color.includes('red-800') 
-                          ? 'linear-gradient(to right, transparent 0%, rgba(153, 27, 27, 0.5) 15%, rgba(185, 28, 28, 0.9) 50%, rgba(153, 27, 27, 0.5) 85%, transparent 100%)'
-                          : planet.color.includes('red-400') 
-                          ? 'linear-gradient(to right, transparent 0%, rgba(248, 113, 113, 0.5) 15%, rgba(239, 68, 68, 0.9) 50%, rgba(248, 113, 113, 0.5) 85%, transparent 100%)'
-                          : planet.color.includes('orange') 
-                          ? 'linear-gradient(to right, transparent 0%, rgba(234, 88, 12, 0.5) 15%, rgba(251, 146, 60, 0.9) 50%, rgba(234, 88, 12, 0.5) 85%, transparent 100%)'
-                          : planet.color.includes('yellow') 
-                          ? 'linear-gradient(to right, transparent 0%, rgba(217, 119, 6, 0.5) 15%, rgba(251, 191, 36, 0.9) 50%, rgba(217, 119, 6, 0.5) 85%, transparent 100%)'
-                          : 'linear-gradient(to right, transparent 0%, rgba(220, 38, 127, 0.5) 15%, rgba(236, 72, 153, 0.9) 50%, rgba(220, 38, 127, 0.5) 85%, transparent 100%)',
-                        border: planet.color.includes('red-800') ? '4px solid rgba(185, 28, 28, 0.6)'
-                               : planet.color.includes('red-400') ? '4px solid rgba(239, 68, 68, 0.6)'
-                               : planet.color.includes('orange') ? '4px solid rgba(251, 146, 60, 0.6)'
-                               : planet.color.includes('yellow') ? '4px solid rgba(251, 191, 36, 0.6)'
-                               : '4px solid rgba(236, 72, 153, 0.6)',
-                        boxShadow: planet.color.includes('red-800') ? '0 0 35px rgba(185, 28, 28, 0.7), inset 0 0 25px rgba(185, 28, 28, 0.4)'
-                                  : planet.color.includes('red-400') ? '0 0 35px rgba(239, 68, 68, 0.7), inset 0 0 25px rgba(239, 68, 68, 0.4)'
-                                  : planet.color.includes('orange') ? '0 0 35px rgba(251, 146, 60, 0.7), inset 0 0 25px rgba(251, 146, 60, 0.4)'
-                                  : planet.color.includes('yellow') ? '0 0 35px rgba(251, 191, 36, 0.7), inset 0 0 25px rgba(251, 191, 36, 0.4)'
-                                  : '0 0 35px rgba(236, 72, 153, 0.7), inset 0 0 25px rgba(236, 72, 153, 0.4)'
-                      }}
-                      animate={{ rotateZ: 360 }}
-                      transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-                    />
+                    <>
+                      {/* Outer ring */}
+                      <motion.div
+                        className="absolute"
+                        style={{
+                          width: '380px',
+                          height: '110px',
+                          transform: 'rotateX(75deg)',
+                          borderRadius: '50%',
+                          background: planet.color.includes('red-800') 
+                            ? 'linear-gradient(to right, transparent 0%, rgba(153, 27, 27, 0.4) 15%, rgba(185, 28, 28, 0.8) 50%, rgba(153, 27, 27, 0.4) 85%, transparent 100%)'
+                            : planet.color.includes('red-400') 
+                            ? 'linear-gradient(to right, transparent 0%, rgba(248, 113, 113, 0.4) 15%, rgba(239, 68, 68, 0.8) 50%, rgba(248, 113, 113, 0.4) 85%, transparent 100%)'
+                            : planet.color.includes('orange') 
+                            ? 'linear-gradient(to right, transparent 0%, rgba(234, 88, 12, 0.4) 15%, rgba(251, 146, 60, 0.8) 50%, rgba(234, 88, 12, 0.4) 85%, transparent 100%)'
+                            : planet.color.includes('yellow') 
+                            ? 'linear-gradient(to right, transparent 0%, rgba(217, 119, 6, 0.4) 15%, rgba(251, 191, 36, 0.8) 50%, rgba(217, 119, 6, 0.4) 85%, transparent 100%)'
+                            : 'linear-gradient(to right, transparent 0%, rgba(220, 38, 127, 0.4) 15%, rgba(236, 72, 153, 0.8) 50%, rgba(220, 38, 127, 0.4) 85%, transparent 100%)',
+                          border: planet.color.includes('red-800') ? '3px solid rgba(185, 28, 28, 0.5)'
+                                 : planet.color.includes('red-400') ? '3px solid rgba(239, 68, 68, 0.5)'
+                                 : planet.color.includes('orange') ? '3px solid rgba(251, 146, 60, 0.5)'
+                                 : planet.color.includes('yellow') ? '3px solid rgba(251, 191, 36, 0.5)'
+                                 : '3px solid rgba(236, 72, 153, 0.5)',
+                          boxShadow: planet.color.includes('red-800') ? '0 0 30px rgba(185, 28, 28, 0.6)'
+                                    : planet.color.includes('red-400') ? '0 0 30px rgba(239, 68, 68, 0.6)'
+                                    : planet.color.includes('orange') ? '0 0 30px rgba(251, 146, 60, 0.6)'
+                                    : planet.color.includes('yellow') ? '0 0 30px rgba(251, 191, 36, 0.6)'
+                                    : '0 0 30px rgba(236, 72, 153, 0.6)'
+                        }}
+                        animate={{ rotateZ: 360 }}
+                        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                      />
+                      {/* Inner ring */}
+                      <motion.div
+                        className="absolute"
+                        style={{
+                          width: '290px',
+                          height: '85px',
+                          transform: 'rotateX(75deg)',
+                          borderRadius: '50%',
+                          background: planet.color.includes('red-800') 
+                            ? 'linear-gradient(to right, transparent 0%, rgba(153, 27, 27, 0.6) 15%, rgba(185, 28, 28, 1.0) 50%, rgba(153, 27, 27, 0.6) 85%, transparent 100%)'
+                            : planet.color.includes('red-400') 
+                            ? 'linear-gradient(to right, transparent 0%, rgba(248, 113, 113, 0.6) 15%, rgba(239, 68, 68, 1.0) 50%, rgba(248, 113, 113, 0.6) 85%, transparent 100%)'
+                            : planet.color.includes('orange') 
+                            ? 'linear-gradient(to right, transparent 0%, rgba(234, 88, 12, 0.6) 15%, rgba(251, 146, 60, 1.0) 50%, rgba(234, 88, 12, 0.6) 85%, transparent 100%)'
+                            : planet.color.includes('yellow') 
+                            ? 'linear-gradient(to right, transparent 0%, rgba(217, 119, 6, 0.6) 15%, rgba(251, 191, 36, 1.0) 50%, rgba(217, 119, 6, 0.6) 85%, transparent 100%)'
+                            : 'linear-gradient(to right, transparent 0%, rgba(220, 38, 127, 0.6) 15%, rgba(236, 72, 153, 1.0) 50%, rgba(220, 38, 127, 0.6) 85%, transparent 100%)',
+                          border: planet.color.includes('red-800') ? '4px solid rgba(185, 28, 28, 0.7)'
+                                 : planet.color.includes('red-400') ? '4px solid rgba(239, 68, 68, 0.7)'
+                                 : planet.color.includes('orange') ? '4px solid rgba(251, 146, 60, 0.7)'
+                                 : planet.color.includes('yellow') ? '4px solid rgba(251, 191, 36, 0.7)'
+                                 : '4px solid rgba(236, 72, 153, 0.7)',
+                          boxShadow: planet.color.includes('red-800') ? '0 0 35px rgba(185, 28, 28, 0.8), inset 0 0 25px rgba(185, 28, 28, 0.4)'
+                                    : planet.color.includes('red-400') ? '0 0 35px rgba(239, 68, 68, 0.8), inset 0 0 25px rgba(239, 68, 68, 0.4)'
+                                    : planet.color.includes('orange') ? '0 0 35px rgba(251, 146, 60, 0.8), inset 0 0 25px rgba(251, 146, 60, 0.4)'
+                                    : planet.color.includes('yellow') ? '0 0 35px rgba(251, 191, 36, 0.8), inset 0 0 25px rgba(251, 191, 36, 0.4)'
+                                    : '0 0 35px rgba(236, 72, 153, 0.8), inset 0 0 25px rgba(236, 72, 153, 0.4)'
+                        }}
+                        animate={{ rotateZ: 360 }}
+                        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                      />
+                    </>
                   )}
                   
                   {planet.ringStyle === 'triple' && (
@@ -1172,36 +1206,70 @@ export default function GalaxyPresentation() {
               )}
               
               {planet.ringStyle === 'thick' && (
-                <motion.div
-                  className="absolute"
-                  style={{
-                    width: '310px',
-                    height: '95px',
-                    transform: 'rotateX(75deg)',
-                    borderRadius: '50%',
-                    background: planet.color.includes('red-800') 
-                      ? 'linear-gradient(to right, transparent 0%, rgba(153, 27, 27, 0.5) 15%, rgba(185, 28, 28, 0.9) 50%, rgba(153, 27, 27, 0.5) 85%, transparent 100%)'
-                      : planet.color.includes('red-400') 
-                      ? 'linear-gradient(to right, transparent 0%, rgba(248, 113, 113, 0.5) 15%, rgba(239, 68, 68, 0.9) 50%, rgba(248, 113, 113, 0.5) 85%, transparent 100%)'
-                      : planet.color.includes('orange') 
-                      ? 'linear-gradient(to right, transparent 0%, rgba(234, 88, 12, 0.5) 15%, rgba(251, 146, 60, 0.9) 50%, rgba(234, 88, 12, 0.5) 85%, transparent 100%)'
-                      : planet.color.includes('yellow') 
-                      ? 'linear-gradient(to right, transparent 0%, rgba(217, 119, 6, 0.5) 15%, rgba(251, 191, 36, 0.9) 50%, rgba(217, 119, 6, 0.5) 85%, transparent 100%)'
-                      : 'linear-gradient(to right, transparent 0%, rgba(220, 38, 127, 0.5) 15%, rgba(236, 72, 153, 0.9) 50%, rgba(220, 38, 127, 0.5) 85%, transparent 100%)',
-                    border: planet.color.includes('red-800') ? '4px solid rgba(185, 28, 28, 0.6)'
-                           : planet.color.includes('red-400') ? '4px solid rgba(239, 68, 68, 0.6)'
-                           : planet.color.includes('orange') ? '4px solid rgba(251, 146, 60, 0.6)'
-                           : planet.color.includes('yellow') ? '4px solid rgba(251, 191, 36, 0.6)'
-                           : '4px solid rgba(236, 72, 153, 0.6)',
-                    boxShadow: planet.color.includes('red-800') ? '0 0 35px rgba(185, 28, 28, 0.7), inset 0 0 25px rgba(185, 28, 28, 0.4)'
-                              : planet.color.includes('red-400') ? '0 0 35px rgba(239, 68, 68, 0.7), inset 0 0 25px rgba(239, 68, 68, 0.4)'
-                              : planet.color.includes('orange') ? '0 0 35px rgba(251, 146, 60, 0.7), inset 0 0 25px rgba(251, 146, 60, 0.4)'
-                              : planet.color.includes('yellow') ? '0 0 35px rgba(251, 191, 36, 0.7), inset 0 0 25px rgba(251, 191, 36, 0.4)'
-                              : '0 0 35px rgba(236, 72, 153, 0.7), inset 0 0 25px rgba(236, 72, 153, 0.4)'
-                  }}
-                  animate={{ rotateZ: 360 }}
-                  transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
-                />
+                <>
+                  {/* Outer ring */}
+                  <motion.div
+                    className="absolute"
+                    style={{
+                      width: '360px',
+                      height: '105px',
+                      transform: 'rotateX(75deg)',
+                      borderRadius: '50%',
+                      background: planet.color.includes('red-800') 
+                        ? 'linear-gradient(to right, transparent 0%, rgba(153, 27, 27, 0.4) 15%, rgba(185, 28, 28, 0.8) 50%, rgba(153, 27, 27, 0.4) 85%, transparent 100%)'
+                        : planet.color.includes('red-400') 
+                        ? 'linear-gradient(to right, transparent 0%, rgba(248, 113, 113, 0.4) 15%, rgba(239, 68, 68, 0.8) 50%, rgba(248, 113, 113, 0.4) 85%, transparent 100%)'
+                        : planet.color.includes('orange') 
+                        ? 'linear-gradient(to right, transparent 0%, rgba(234, 88, 12, 0.4) 15%, rgba(251, 146, 60, 0.8) 50%, rgba(234, 88, 12, 0.4) 85%, transparent 100%)'
+                        : planet.color.includes('yellow') 
+                        ? 'linear-gradient(to right, transparent 0%, rgba(217, 119, 6, 0.4) 15%, rgba(251, 191, 36, 0.8) 50%, rgba(217, 119, 6, 0.4) 85%, transparent 100%)'
+                        : 'linear-gradient(to right, transparent 0%, rgba(220, 38, 127, 0.4) 15%, rgba(236, 72, 153, 0.8) 50%, rgba(220, 38, 127, 0.4) 85%, transparent 100%)',
+                      border: planet.color.includes('red-800') ? '3px solid rgba(185, 28, 28, 0.5)'
+                             : planet.color.includes('red-400') ? '3px solid rgba(239, 68, 68, 0.5)'
+                             : planet.color.includes('orange') ? '3px solid rgba(251, 146, 60, 0.5)'
+                             : planet.color.includes('yellow') ? '3px solid rgba(251, 191, 36, 0.5)'
+                             : '3px solid rgba(236, 72, 153, 0.5)',
+                      boxShadow: planet.color.includes('red-800') ? '0 0 30px rgba(185, 28, 28, 0.6)'
+                                : planet.color.includes('red-400') ? '0 0 30px rgba(239, 68, 68, 0.6)'
+                                : planet.color.includes('orange') ? '0 0 30px rgba(251, 146, 60, 0.6)'
+                                : planet.color.includes('yellow') ? '0 0 30px rgba(251, 191, 36, 0.6)'
+                                : '0 0 30px rgba(236, 72, 153, 0.6)'
+                    }}
+                    animate={{ rotateZ: 360 }}
+                    transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                  />
+                  {/* Inner ring */}
+                  <motion.div
+                    className="absolute"
+                    style={{
+                      width: '270px',
+                      height: '80px',
+                      transform: 'rotateX(75deg)',
+                      borderRadius: '50%',
+                      background: planet.color.includes('red-800') 
+                        ? 'linear-gradient(to right, transparent 0%, rgba(153, 27, 27, 0.6) 15%, rgba(185, 28, 28, 1.0) 50%, rgba(153, 27, 27, 0.6) 85%, transparent 100%)'
+                        : planet.color.includes('red-400') 
+                        ? 'linear-gradient(to right, transparent 0%, rgba(248, 113, 113, 0.6) 15%, rgba(239, 68, 68, 1.0) 50%, rgba(248, 113, 113, 0.6) 85%, transparent 100%)'
+                        : planet.color.includes('orange') 
+                        ? 'linear-gradient(to right, transparent 0%, rgba(234, 88, 12, 0.6) 15%, rgba(251, 146, 60, 1.0) 50%, rgba(234, 88, 12, 0.6) 85%, transparent 100%)'
+                        : planet.color.includes('yellow') 
+                        ? 'linear-gradient(to right, transparent 0%, rgba(217, 119, 6, 0.6) 15%, rgba(251, 191, 36, 1.0) 50%, rgba(217, 119, 6, 0.6) 85%, transparent 100%)'
+                        : 'linear-gradient(to right, transparent 0%, rgba(220, 38, 127, 0.6) 15%, rgba(236, 72, 153, 1.0) 50%, rgba(220, 38, 127, 0.6) 85%, transparent 100%)',
+                      border: planet.color.includes('red-800') ? '4px solid rgba(185, 28, 28, 0.7)'
+                             : planet.color.includes('red-400') ? '4px solid rgba(239, 68, 68, 0.7)'
+                             : planet.color.includes('orange') ? '4px solid rgba(251, 146, 60, 0.7)'
+                             : planet.color.includes('yellow') ? '4px solid rgba(251, 191, 36, 0.7)'
+                             : '4px solid rgba(236, 72, 153, 0.7)',
+                      boxShadow: planet.color.includes('red-800') ? '0 0 35px rgba(185, 28, 28, 0.8), inset 0 0 25px rgba(185, 28, 28, 0.4)'
+                                : planet.color.includes('red-400') ? '0 0 35px rgba(239, 68, 68, 0.8), inset 0 0 25px rgba(239, 68, 68, 0.4)'
+                                : planet.color.includes('orange') ? '0 0 35px rgba(251, 146, 60, 0.8), inset 0 0 25px rgba(251, 146, 60, 0.4)'
+                                : planet.color.includes('yellow') ? '0 0 35px rgba(251, 191, 36, 0.8), inset 0 0 25px rgba(251, 191, 36, 0.4)'
+                                : '0 0 35px rgba(236, 72, 153, 0.8), inset 0 0 25px rgba(236, 72, 153, 0.4)'
+                    }}
+                    animate={{ rotateZ: 360 }}
+                    transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                  />
+                </>
               )}
               
               {planet.ringStyle === 'triple' && (
@@ -1285,92 +1353,6 @@ export default function GalaxyPresentation() {
           </div>
         </div>
 
-        {/* Simple Static Rocket */}
-        <motion.div
-          className="absolute z-50 pointer-events-none"
-          style={{ 
-            left: '85.5%',
-            top: '10.5%',
-            transform: 'translate(-50%, -50%)',
-            opacity: 1
-          }}
-        >
-          <div className="relative">
-            <motion.div
-              animate={{
-                rotate: [0, 2, -2, 0],
-                y: [0, -2, 0, 2, 0]
-              }}
-              transition={{
-                rotate: { duration: 4, repeat: Infinity, ease: "easeInOut" },
-                y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
-              }}
-            >
-              {/* Simple 3D Rocket */}
-              <div className="relative">
-                {/* Shadow layer */}
-                <div className="absolute w-14 h-14 transform translate-x-1 translate-y-1">
-                  <Rocket 
-                    className="w-full h-full text-yellow-900 opacity-40" 
-                    fill="currentColor" 
-                  />
-                </div>
-                
-                {/* Main body layer */}
-                <div className="relative w-14 h-14">
-                  <Rocket 
-                    className="w-full h-full transition-all duration-300" 
-                    fill="url(#goldGradient)"
-                    style={{
-                      filter: 'drop-shadow(0 0 12px rgba(255,215,0,0.7)) drop-shadow(0 0 24px rgba(255,165,0,0.5))'
-                    }}
-                  />
-                </div>
-                
-                {/* Highlight layer */}
-                <div className="absolute top-0 left-0 w-14 h-14 transform -translate-x-0.5 -translate-y-0.5 opacity-60">
-                  <Rocket 
-                    className="w-full h-full text-yellow-200" 
-                    fill="currentColor" 
-                  />
-                </div>
-                
-                {/* Metallic shine effect */}
-                <motion.div
-                  className="absolute top-1 left-2 w-2 h-6 bg-gradient-to-b from-white to-transparent opacity-80 rounded-full blur-sm"
-                  animate={{
-                    opacity: [0.6, 0.9, 0.6],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-              </div>
-
-              {/* Enhanced SVG gradient definitions */}
-              <svg className="absolute w-0 h-0">
-                <defs>
-                  <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style={{stopColor: '#ffd700', stopOpacity: 1}} />
-                    <stop offset="25%" style={{stopColor: '#ffed4e', stopOpacity: 1}} />
-                    <stop offset="50%" style={{stopColor: '#fbbf24', stopOpacity: 1}} />
-                    <stop offset="75%" style={{stopColor: '#d97706', stopOpacity: 1}} />
-                    <stop offset="100%" style={{stopColor: '#92400e', stopOpacity: 1}} />
-                  </linearGradient>
-                  <radialGradient id="engineGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" style={{stopColor: '#fbbf24', stopOpacity: 1}} />
-                    <stop offset="50%" style={{stopColor: '#f59e0b', stopOpacity: 0.8}} />
-                    <stop offset="100%" style={{stopColor: '#d97706', stopOpacity: 0}} />
-                  </radialGradient>
-                </defs>
-              </svg>
-            </motion.div>
-            
-            {/* Removed all rocket trail and engine glow effects */}
-          </div>
-        </motion.div>
 
         {/* Planet info with credit card - main content area */}
         <motion.div
@@ -1383,7 +1365,7 @@ export default function GalaxyPresentation() {
             {/* Title and subtitle */}
             <div className="text-center mb-16">
               <motion.h2
-                className="text-5xl font-extrabold mb-4 text-white"
+                className="text-5xl font-extrabold mb-4 text-gray-100"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
