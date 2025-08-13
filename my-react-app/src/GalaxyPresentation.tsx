@@ -4,6 +4,7 @@ import { Rocket, Code2, Brain, Target, Globe, ChevronLeft, ChevronRight, User } 
 import astronautImage from "./images/astronaut.png";
 import transactionFilterVideo from "./images/transactions_filter copy.mp4";
 import finalDeclineFixVideo from "./images/final_decline_fix copy.mp4";
+import hackathonVideo from "./images/hackathon.mp4";
 import blackCard from "./images/black-card.png";
 import orangeCard from "./images/orange-card.png";
 import pinkCard from "./images/pink-card.png";
@@ -37,13 +38,13 @@ const planets: Planet[] = [
     ringStyle: "double",
     image: "placeholderImage",
     content: {
-      title: "Mobile Testing Mission Control",
+      title: "Smoke Testing",
       subtitle: "Where Quality Assurance Meets the Stars",
       details: [
-        "Wrote and maintained mobile smoke tests that became the backbone of our testing pipeline.",
-        "Learned mobile UI automation from the ground up, diving deep into testing frameworks and best practices.",
-        "Revisited and refined smoke tests later in my internship, improving their reliability and coverage.",
-        "Discovered the critical importance of test reliability and how automated testing creates value for the entire team."
+        "Wrote and merged 10 detailed mobile smoke tests covering all critical credit card component flows.",
+        "Built tests for scheduling payments, adding authorized users, changing PINs, and more - ensuring every user journey was bulletproof.",
+        "First time working with mobile development - watching the iOS simulator come to life was super cool to see.",
+        "Discovered the art of mobile UI automation and learned how reliable test suites become the foundation of shipping quality features."
       ]
     }
   },
@@ -57,13 +58,12 @@ const planets: Planet[] = [
     ringStyle: "thin",
     image: "placeholderImage",
     content: {
-      title: "Legacy Code Archaeology",
-      subtitle: "Debugging Ancient Systems in Deep Space",
+      title: "Authorized User Bug Fix",
+      subtitle: "Fixing Critical User Flow Issues",
       details: [
-        "Fixed a tricky AU bug where users were getting stuck after declining invites, solving a real user pain point.",
-        "Cleaned up and modernized legacy AU logic and reducer code that hadn't been touched in ages.",
-        "Wrote comprehensive test coverage for edge cases to prevent future regressions.",
-        "Learned the art of debugging legacy code and understanding complex data flows in large systems."
+        "Fixed a persistent bug where users got stuck after declining authorized user invites, plus resolved broken close button flow.",
+        "Navigated code written by a developer who had left the company - had to figure out the logic and cause the issue completely on my own.",
+        "Refactored outdated code patterns and built thorough test coverage."
       ]
     }
   },
@@ -77,13 +77,13 @@ const planets: Planet[] = [
     ringStyle: "wide",
     image: "placeholderImage",
     content: {
-      title: "Transaction Filter Command Center",
+      title: "Transaction Filter Component",
       subtitle: "Crafting the Perfect Mobile UI Experience",
       details: [
-        "Built the complete transaction filter UI for mobile from design mockups to production code.",
-        "Integrated seamlessly with Redux state management and existing navigation structure.",
-        "Delivered a polished end-to-end feature that users could immediately benefit from.",
-        "Learned component design principles and how to create intuitive user interfaces that feel natural."
+        "Built the complete transaction filter UI from Figma designs - my first time coding to match a specific design specification.",
+        "Had to make sure every pixel was perfect and looked exactly as expected from the mockups.",
+        "Implemented separate versions for primary users and authorized users, each with slightly different functionality.",
+        "Really enjoyed working on frontend mobile development and bringing designs to life!"
       ]
     }
   },
@@ -97,12 +97,12 @@ const planets: Planet[] = [
     ringStyle: "thick",
     image: "placeholderImage",
     content: {
-      title: "Interpersonal Growth in Orbit",
+      title: "Interpersonal Growth",
       subtitle: "Building Connections Across the Galaxy",
       details: [
-        "Had around 8 coffee chats with PMs and engineers, learning about different career paths and perspectives.",
+        "Had several coffee chats with PMs and engineers, learning about different career paths and perspectives.",
         "Shared my internship journey on Twitter, reaching ~80k views and getting reposted by Gemini's official accounts.",
-        "Connected with fellow interns and built lasting relationships with my cohort.",
+        "Connected with fellow interns and built amazing relationships with my cohort.",
         "Learned about the PM path through software engineering and the importance of reaching out to build your network."
       ]
     }
@@ -117,13 +117,13 @@ const planets: Planet[] = [
     ringStyle: "triple",
     image: "placeholderImage",
     content: {
-      title: "Small Wins and Bonus Missions",
+      title: "Bonus Missions",
       subtitle: "Supporting the Team in Meaningful Ways",
       details: [
-        "Wrote comprehensive intern onboarding documentation to help future interns navigate their first weeks.",
+        "Contributed to intern onboarding documentation to help future interns navigate their first weeks.",
         "Fixed close button bugs and other small UI issues that improved the overall user experience.",
-        "Created dozens of test accounts for various testing scenarios, becoming the team's go-to account wizard.",
-        "Helped polish the AAN UI and learned how attention to detail and small improvements make a big difference."
+        "Designed a user interface for a manual AAN tool that allows team members to easily send targeted emails to Gemini users about credit card closures/rejections.",
+        "Built a new 'Bundles' component in the onchain dApp for my first hackathon!"
       ]
     }
   }
@@ -381,8 +381,12 @@ export default function GalaxyPresentation() {
       } else if (event.key === 'ArrowLeft') {
         goToPrevSlide();
       } else if (event.key === 'Escape') {
+        // If video modal is open, close it and stay on the current planet page
+        if (isVideoModalOpen) {
+          setIsVideoModalOpen(false);
+        }
         // If on a planet detail page (slides 2+), go back to galaxy map (slide 1)
-        if (currentSlideIndex >= 2) {
+        else if (currentSlideIndex >= 2) {
           setCurrentSlideIndex(1);
         }
       }
@@ -390,7 +394,7 @@ export default function GalaxyPresentation() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentSlideIndex, isTransitioning]);
+  }, [currentSlideIndex, isTransitioning, isVideoModalOpen]);
 
   const currentSlide = getCurrentSlide();
 
@@ -566,7 +570,7 @@ export default function GalaxyPresentation() {
           transition={{ duration: 1, delay: 0.5 }}
         >
           <motion.div
-            className="text-center space-y-4 mb-16"
+            className="text-center space-y-8 mb-16"
             initial={{ scale: 0.8 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1, delay: 0.8 }}
@@ -1394,7 +1398,7 @@ export default function GalaxyPresentation() {
                 }}
               >
                 {/* Video Demo Button - Top Right Corner */}
-                {(planet.id === 'impact' || planet.id === 'codebase') && (
+                {(planet.id === 'impact' || planet.id === 'codebase' || planet.id === 'knowledge') && (
                   <motion.div
                     className="absolute top-4 right-4 z-20"
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -1408,6 +1412,8 @@ export default function GalaxyPresentation() {
                           setCurrentVideo(transactionFilterVideo);
                         } else if (planet.id === 'codebase') {
                           setCurrentVideo(finalDeclineFixVideo);
+                        } else if (planet.id === 'knowledge') {
+                          setCurrentVideo(hackathonVideo);
                         }
                         setIsVideoModalOpen(true);
                       }}
@@ -1427,7 +1433,7 @@ export default function GalaxyPresentation() {
                       
                       {/* Button content */}
                       <span className="relative z-10 flex items-center gap-2">
-                        {planet.id === 'impact' ? '🎬 Watch Demo' : '🎬 Watch Demo'}
+                        {planet.id === 'knowledge' ? '🎬 See Hackathon' : '🎬 Watch Demo'}
                       </span>
                     </motion.button>
                   </motion.div>
@@ -1436,24 +1442,24 @@ export default function GalaxyPresentation() {
                 {/* Content positioned to avoid card design elements */}
                 <div className="relative z-10 h-full flex items-center">
                   {/* Text content positioned on left side of card - shifted down */}
-                  <div className="w-full pl-8 pr-[35%] py-16 mt-6">
+                  <div className="w-full pl-8 pr-[30%] py-16 mt-24">
                     <div className="space-y-6">
                       {planet.content.details.map((detail, idx) => (
                         <motion.div
                           key={idx}
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.8 + idx * 0.15 }}
+                          transition={{ delay: 0.8 + idx * 0.1 }}
                         >
                           <p 
-                            className="text-white font-medium leading-relaxed text-lg font-space flex items-start gap-3"
+                            className="text-white font-medium leading-relaxed text-xl font-space flex items-start gap-3"
                             style={{
                               textShadow: '1px 1px 2px rgba(0,0,0,0.3)',
                               fontFeatureSettings: '"liga" 1, "kern" 1',
                               letterSpacing: '0.01em'
                             }}
                           >
-                            <span className="text-white text-sm mt-1 flex-shrink-0" style={{ filter: 'brightness(0) invert(1)' }}>🚀</span>
+                            <span className="text-yellow-300 text-lg mt-1 flex-shrink-0">⭐</span>
                             <span>{detail}</span>
                           </p>
                         </motion.div>
@@ -1493,7 +1499,12 @@ export default function GalaxyPresentation() {
               {/* Modal Content */}
               <motion.div
                 className="relative bg-black/90 rounded-3xl border-2 border-blue-500/50 shadow-2xl shadow-blue-500/30 overflow-hidden"
-                style={{
+                style={currentVideo === hackathonVideo ? {
+                  width: '110vw',
+                  height: '58vw',
+                  maxWidth: '1200px',
+                  maxHeight: '675px'
+                } : {
                   width: '45vh',
                   height: '94vh',
                   aspectRatio: '100/220'
@@ -1555,18 +1566,56 @@ export default function GalaxyPresentation() {
           )}
         </AnimatePresence>
 
+        {/* Navigation buttons */}
         {/* Back to Galaxy Map Button */}
         <motion.button
-          className="absolute top-8 left-8 z-50 p-4 bg-black/60 backdrop-blur-lg rounded-full border border-orange-500/30 text-white hover:bg-orange-500/20 transition-colors group"
+          className="absolute top-8 left-8 z-50 px-4 py-3 bg-black/60 backdrop-blur-lg rounded-full border border-orange-500/30 text-white hover:bg-orange-500/20 transition-colors group flex items-center gap-2"
           onClick={() => setCurrentSlideIndex(1)} // Go back to galaxy map
           disabled={isTransitioning}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.8 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <ChevronLeft className="w-6 h-6 group-hover:transform group-hover:-translate-x-1 transition-transform" />
+          <span className="text-sm font-medium">Galaxy Map</span>
+        </motion.button>
+
+        {/* Left chevron - Previous planet or back to home */}
+        <motion.button
+          className="absolute left-8 top-1/2 transform -translate-y-1/2 z-50 p-4 bg-black/60 backdrop-blur-lg rounded-full border border-orange-500/30 text-white hover:bg-orange-500/20 transition-colors"
+          onClick={() => {
+            if (currentSlideIndex === 2) {
+              // If on first planet (Smoke Test Station), go back to cover page (home)
+              setCurrentSlideIndex(0);
+            } else {
+              // Otherwise go to previous slide
+              goToPrevSlide();
+            }
+          }}
+          disabled={isTransitioning}
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.9 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
         >
-          <ChevronLeft className="w-8 h-8 group-hover:transform group-hover:-translate-x-1 transition-transform" />
+          <ChevronLeft className="w-8 h-8" />
+        </motion.button>
+
+        {/* Right chevron - Next planet */}
+        <motion.button
+          className="absolute right-8 top-1/2 transform -translate-y-1/2 z-50 p-4 bg-black/60 backdrop-blur-lg rounded-full border border-orange-500/30 text-white hover:bg-orange-500/20 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          onClick={goToNextSlide}
+          disabled={isTransitioning || currentSlideIndex >= totalSlides - 1}
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.9 }}
+          whileHover={{ scale: currentSlideIndex < totalSlides - 1 ? 1.1 : 1 }}
+          whileTap={{ scale: currentSlideIndex < totalSlides - 1 ? 0.95 : 1 }}
+        >
+          <ChevronRight className="w-8 h-8" />
         </motion.button>
       </div>
     );
