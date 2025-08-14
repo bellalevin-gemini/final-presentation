@@ -41,10 +41,10 @@ const planets: Planet[] = [
       title: "Smoke Testing",
       subtitle: "Where Quality Assurance Meets the Stars",
       details: [
-        "Wrote and merged 10 detailed mobile smoke tests covering all critical credit card component flows.",
-        "Built tests for scheduling payments, adding authorized users, changing PINs, and more - ensuring every user journey was bulletproof.",
-        "First time working with mobile development - watching the iOS simulator come to life was super cool to see.",
-        "Discovered the art of mobile UI automation and learned how reliable test suites become the foundation of shipping quality features."
+        "Wrote and merged 10 mobile smoke tests for critical credit card flows.",
+        "Built tests for payments, authorized users, changing PINs, and more.",
+        "First time with mobile dev - loved watching the iOS simulator run my code.",
+        "This experience sparked my interest in mobile development."
       ]
     }
   },
@@ -61,9 +61,9 @@ const planets: Planet[] = [
       title: "Authorized User Bug Fix",
       subtitle: "Fixing Critical User Flow Issues",
       details: [
-        "Fixed a persistent bug where users got stuck after declining authorized user invites, plus resolved broken close button flow.",
-        "Navigated code written by a developer who had left the company - had to figure out the logic and cause the issue completely on my own.",
-        "Refactored outdated code patterns and built thorough test coverage."
+        "Fixed users getting stuck after declining auth user invites and broken close buttons.",
+        "Navigated untouched code from a departed developer - solved it independently.",
+        "Refactored outdated patterns and built comprehensive test coverage."
       ]
     }
   },
@@ -80,10 +80,9 @@ const planets: Planet[] = [
       title: "Transaction Filter Component",
       subtitle: "Crafting the Perfect Mobile UI Experience",
       details: [
-        "Built the complete transaction filter UI from Figma designs - my first time coding to match a specific design specification.",
-        "Had to make sure every pixel was perfect and looked exactly as expected from the mockups.",
-        "Implemented separate versions for primary users and authorized users, each with slightly different functionality.",
-        "Really enjoyed working on frontend mobile development and bringing designs to life!"
+        "Built complete transaction filter UI from Figma designs - my first pixel-perfect implementation.",
+        "Created separate versions for primary and authorized users with different functionality.",
+        "Loved bringing mobile designs to life!"
       ]
     }
   },
@@ -100,10 +99,9 @@ const planets: Planet[] = [
       title: "Interpersonal Growth",
       subtitle: "Building Connections Across the Galaxy",
       details: [
-        "Had several coffee chats with PMs and engineers, learning about different career paths and perspectives.",
-        "Shared my internship journey on Twitter, reaching ~80k views and getting reposted by Gemini's official accounts.",
-        "Connected with fellow interns and built amazing relationships with my cohort.",
-        "Learned about the PM path through software engineering and the importance of reaching out to build your network."
+        "Coffee chats with PMs and engineers taught me about different career paths.",
+        "Shared my internship on Twitter - reached ~80k views on my first post!",
+        "Built amazing relationships with fellow interns in my cohort.",
       ]
     }
   },
@@ -120,17 +118,16 @@ const planets: Planet[] = [
       title: "Bonus Missions",
       subtitle: "Supporting the Team in Meaningful Ways",
       details: [
-        "Contributed to intern onboarding documentation to help future interns navigate their first weeks.",
-        "Fixed close button bugs and other small UI issues that improved the overall user experience.",
-        "Designed a user interface for a manual AAN tool that allows team members to easily send targeted emails to Gemini users about credit card closures/rejections.",
-        "Built a new 'Bundles' component in the onchain dApp for my first hackathon!"
+        "Designed UI for AAN tool to send targeted emails about card closures/rejections.",
+        "Built new 'Bundles' component for onchain dApp in my first hackathon!",
+        "Helped with social media content and starred in a Gemini TikTok video!"
       ]
     }
   }
 ];
 
 // Slide types for different presentation screens
-type SlideType = 'cover' | 'galaxy-map' | 'planet';
+type SlideType = 'cover' | 'galaxy-map' | 'planet' | 'thank-you';
 
 interface SlideData {
   type: SlideType;
@@ -268,10 +265,13 @@ export default function GalaxyPresentation() {
   const getCurrentSlide = (): SlideData => {
     if (currentSlideIndex === 0) return { type: 'cover', index: 0 };
     if (currentSlideIndex === 1) return { type: 'galaxy-map', index: 1 };
-    return { type: 'planet', planet: planets[currentSlideIndex - 2], index: currentSlideIndex };
+    if (currentSlideIndex >= 2 && currentSlideIndex < 2 + planets.length) {
+      return { type: 'planet', planet: planets[currentSlideIndex - 2], index: currentSlideIndex };
+    }
+    return { type: 'thank-you', index: currentSlideIndex };
   };
 
-  const totalSlides = 2 + planets.length; // cover + galaxy-map + planets
+  const totalSlides = 3 + planets.length; // cover + galaxy-map + planets + thank-you
 
   // Rocket launch handler
   const handleRocketLaunch = () => {
@@ -577,7 +577,8 @@ export default function GalaxyPresentation() {
           >
             {/* First line - Welcome aboard Bella's */}
             <motion.div 
-              className="text-5xl font-bold bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-300 bg-clip-text text-transparent leading-relaxed"
+              className="text-5xl font-semibold bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-300 bg-clip-text text-transparent leading-relaxed"
+              style={{ fontFamily: '"Nunito", "Inter", sans-serif' }}
               animate={{
                 textShadow: [
                   "0 0 10px rgba(251, 191, 36, 0.3)",
@@ -597,6 +598,7 @@ export default function GalaxyPresentation() {
             {/* Second line - InternSHIP (emphasized) */}
             <motion.div 
               className="text-8xl font-black bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 bg-clip-text text-transparent leading-none tracking-wide"
+              style={{ fontFamily: '"Nunito", "Inter", sans-serif' }}
             >
               Bella's InternSHIP
             </motion.div>
@@ -604,6 +606,7 @@ export default function GalaxyPresentation() {
             {/* Third line - Final Presentation */}
             <motion.div 
               className="text-7xl font-light bg-gradient-to-r from-amber-100 via-yellow-200 to-orange-200 bg-clip-text text-transparent leading-relaxed tracking-widest mt-6"
+              style={{ fontFamily: '"Nunito", "Inter", sans-serif' }}
               animate={{
                 textShadow: [
                   "0 0 8px rgba(245, 158, 11, 0.2)",
@@ -1445,24 +1448,19 @@ export default function GalaxyPresentation() {
                   <div className="w-full pl-8 pr-[30%] py-16 mt-24">
                     <div className="space-y-6">
                       {planet.content.details.map((detail, idx) => (
-                        <motion.div
-                          key={idx}
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.8 + idx * 0.1 }}
-                        >
+                        <div key={idx}>
                           <p 
-                            className="text-white font-medium leading-relaxed text-xl font-space flex items-start gap-3"
+                            className="text-white font-medium leading-relaxed text-2xl font-space flex items-start gap-3"
                             style={{
                               textShadow: '1px 1px 2px rgba(0,0,0,0.3)',
                               fontFeatureSettings: '"liga" 1, "kern" 1',
                               letterSpacing: '0.01em'
                             }}
                           >
-                            <span className="text-yellow-300 text-lg mt-1 flex-shrink-0">⭐</span>
+                            <span className="text-yellow-300 text-xl mt-1 flex-shrink-0">⭐</span>
                             <span>{detail}</span>
                           </p>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -1618,6 +1616,183 @@ export default function GalaxyPresentation() {
           <ChevronRight className="w-8 h-8" />
         </motion.button>
       </div>
+    );
+  }
+
+  // Thank You Page (Final Slide)
+  if (currentSlide.type === 'thank-you') {
+    return (
+      <motion.div 
+        className="relative w-full h-screen bg-black overflow-hidden flex items-center justify-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+      >
+        {/* Deep space background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-950 to-black" />
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/30 via-transparent to-transparent" />
+        
+        {/* Twinkling stars background */}
+        <div className="absolute inset-0">
+          {stars.map((star) => (
+            <motion.div
+              key={star.id}
+              className="absolute rounded-full"
+              style={{
+                left: `${star.x}%`,
+                top: `${star.y}%`,
+                width: `${star.size}px`,
+                height: `${star.size}px`,
+                background: star.size > 2 
+                  ? 'radial-gradient(circle, rgba(255,215,0,1) 0%, rgba(255,165,0,0.8) 70%, transparent 100%)'
+                  : 'rgba(255,215,0,0.9)',
+                filter: star.size > 2 ? 'drop-shadow(0 0 8px rgba(255,215,0,0.8))' : 'drop-shadow(0 0 4px rgba(255,215,0,0.6))'
+              }}
+              animate={{
+                opacity: [star.opacity * 0.3, star.opacity, star.opacity * 0.3],
+                scale: [0.5, 1.2, 0.5],
+              }}
+              transition={{
+                duration: 2 + Math.random() * 3,
+                repeat: Infinity,
+                delay: star.twinkleDelay,
+                ease: "easeInOut"
+              }}
+            />
+          ))}
+        </div>
+
+
+        {/* Floating astronaut */}
+        <motion.div
+          className="absolute pointer-events-none z-30"
+          style={{ right: '8%', top: '15%' }}
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 1, duration: 1 }}
+        >
+          <motion.div
+            animate={{
+              x: [0, 5, -5, 0],
+              y: [0, -3, 3, 0],
+              rotate: [0, 5, -5, 0]
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          >
+            <div className="relative">
+              {/* Helmet glow */}
+              <div className="absolute inset-0 rounded-full bg-blue-400/15 blur-lg transform scale-150" />
+              
+              {/* Astronaut */}
+              <div className="relative">
+                <img 
+                  src={astronautImage} 
+                  alt="Astronaut"
+                  className="w-40 h-40 object-contain"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
+                    if (nextElement) {
+                      nextElement.style.display = 'block';
+                    }
+                  }}
+                />
+                <div className="bg-gradient-to-b from-gray-200 to-gray-400 rounded-full p-4 border border-gray-300" style={{display: 'none'}}>
+                  <User className="w-32 h-32 text-blue-600" />
+                </div>
+              </div>
+              
+            </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Thank you content */}
+        <motion.div
+          className="text-center z-50 max-w-7xl px-4 w-full mx-auto flex flex-col items-center justify-center"
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.5, delay: 0.5 }}
+        >
+          <motion.div
+            className="space-y-8 mb-12"
+            initial={{ scale: 0.9 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.2, delay: 0.8 }}
+          >
+            {/* Mission Accomplished */}
+            <motion.div 
+              className="text-7xl font-black bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 bg-clip-text text-transparent leading-relaxed mb-8"
+              style={{ fontFamily: '"Nunito", "Inter", sans-serif' }}
+              animate={{
+                textShadow: [
+                  "0 0 10px rgba(236, 72, 153, 0.4)",
+                  "0 0 15px rgba(236, 72, 153, 0.5)",
+                  "0 0 10px rgba(236, 72, 153, 0.4)"
+                ]
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              Mission Accomplished!
+            </motion.div>
+            
+            {/* Main thank you message */}
+            <motion.div 
+              className="text-6xl font-bold bg-gradient-to-r from-blue-300 via-cyan-400 to-teal-300 bg-clip-text text-transparent leading-relaxed"
+              style={{ fontFamily: '"Nunito", "Inter", sans-serif' }}
+            >
+              Thank you for all your support throughout the summer
+            </motion.div>
+
+            {/* Departure message */}
+            <motion.div 
+              className="text-4xl font-semibold bg-gradient-to-r from-green-300 via-emerald-400 to-green-500 bg-clip-text text-transparent leading-relaxed mt-12"
+              style={{ fontFamily: '"Nunito", "Inter", sans-serif' }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 3 }}
+            >
+              Bella's InternSHIP is soon departing...
+            </motion.div>
+          </motion.div>
+        </motion.div>
+
+        {/* Back to galaxy map button */}
+        <motion.button
+          className="absolute top-8 left-8 z-50 px-4 py-3 bg-black/60 backdrop-blur-lg rounded-full border border-orange-500/30 text-white hover:bg-orange-500/20 transition-colors group flex items-center gap-2"
+          onClick={() => setCurrentSlideIndex(1)}
+          disabled={isTransitioning}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1.5 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <ChevronLeft className="w-6 h-6 group-hover:transform group-hover:-translate-x-1 transition-transform" />
+          <span className="text-sm font-medium">Galaxy Map</span>
+        </motion.button>
+
+        {/* Previous slide button */}
+        <motion.button
+          className="absolute left-8 top-1/2 transform -translate-y-1/2 z-50 p-4 bg-black/60 backdrop-blur-lg rounded-full border border-orange-500/30 text-white hover:bg-orange-500/20 transition-colors"
+          onClick={goToPrevSlide}
+          disabled={isTransitioning}
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 1.8 }}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <ChevronLeft className="w-8 h-8" />
+        </motion.button>
+      </motion.div>
     );
   }
 
